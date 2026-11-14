@@ -74,6 +74,10 @@ namespace view {
 class View;
 }
  
+namespace control {
+class ControlServer;
+}
+ 
 //The mainwindow,referenced by MainFrame
 //TODO: create graph view,toolbar,and show device list
 class MainWindow : 
@@ -257,6 +261,8 @@ private:
 
     int         _key_value;
     bool        _key_vaild;
+
+    control::ControlServer  *_control_server;
 };
 
 } // namespace pv

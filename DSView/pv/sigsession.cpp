@@ -22,6 +22,7 @@
  */
 
 #include <libsigrokdecode.h>
+#include <algorithm>
 
 #include "sigsession.h"
 #include "mainwindow.h"
