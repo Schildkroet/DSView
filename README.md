@@ -61,7 +61,7 @@ This fork tracks upstream DSView and adds the following.
 
 ## Control interface
 
-- **Scripting and agents** — with `--control`, scripts and AI agents can set up a logic analyzer, run captures, add protocol decoders, query edges and measurements, and export VCD, CSV or `.dsl`, through the `dsview-ctl` command line tool or JSON-RPC on a local socket. DSView can also run without a window (`--headless`). See [doc/control-interface.md](doc/control-interface.md). Ported from [mrehkopf/DSView](https://github.com/mrehkopf/DSView).
+- **Scripting and agents** — with `--control`, scripts and AI agents can set up a logic analyzer and its trigger, run captures, add protocol decoders, query edges and measurements, and export VCD, CSV or `.dsl`, through the `dsview-ctl` command line tool or JSON-RPC on a local socket. DSView can also run without a window (`--headless`). See [doc/control-interface.md](doc/control-interface.md). Ported from [mrehkopf/DSView](https://github.com/mrehkopf/DSView).
 
 See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the full per-version change list.
 
