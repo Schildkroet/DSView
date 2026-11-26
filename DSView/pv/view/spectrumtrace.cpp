@@ -539,7 +539,7 @@ void SpectrumTrace::update_lang_text()
     windows_support[4] = L_S(STR_PAGE_DLG, S_ID(IDS_FFT_WINDOW_FLATTOP), "Flat top");
 
     FFT_ViewMode[0] = L_S(STR_PAGE_DLG, S_ID(IDS_FFT_MODE_LINEARRSM), "Linear RMS");
-    FFT_ViewMode[1] = "DBV RMS";
+    FFT_ViewMode[1] = "dBV RMS";
 }
 
 } // namespace view
