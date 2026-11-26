@@ -778,6 +778,15 @@ void ProtocolDock::find_matches(data::DecoderStack *stack, QString text,
     std::sort(matches.begin(), matches.end(), search_match_less);
 }
 
+bool ProtocolDock::list_decode_pending(data::DecoderStack *stack)
+{
+    for (auto trace : _session->get_decode_signals()) {
+        if (trace->decoder() == stack)
+            return _session->is_decode_pending(trace);
+    }
+    return false;
+}
+
 // Finds the matches again if the search text or the decoded data changed
 // since the last search. Returns false if there is nothing to search.
 bool ProtocolDock::search_update()
@@ -792,6 +801,15 @@ bool ProtocolDock::search_update()
         _search_stack = stack;
         _search_list_size = 0;
         _search_dirty = false;
+        _search_pos = -1;
+        show_search_count();
+        return false;
+    }
+
+    // A new decode clears the annotation texts on the decode thread, so
+    // search only once the list's decoder is done ("..." until then).
+    if (list_decode_pending(stack)) {
+        _search_dirty = true;
         _search_pos = -1;
         show_search_count();
         return false;

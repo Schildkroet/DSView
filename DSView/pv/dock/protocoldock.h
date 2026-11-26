@@ -139,6 +139,7 @@ private:
                                  uint64_t row, const QStringList &seq);
     static uint64_t list_size_total(data::DecoderStack *stack);
 
+    bool list_decode_pending(data::DecoderStack *stack);
     bool search_update();
     void search_jump(bool forward);
     int cursor_match_pos();
