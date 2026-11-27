@@ -119,6 +119,9 @@ private:
     // trigger cursors that are shown.
     int cursor_sel_count();
 
+    // The cursor whose label is at pos, or NULL.
+    Cursor* cursor_label_at(const QPoint &pos);
+
     QRectF get_cursor_sel_rect(int index);
 
 private slots:

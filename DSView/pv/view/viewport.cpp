@@ -1610,8 +1610,10 @@ void Viewport::onLogicMouseRelease(QMouseEvent *event)
             if (drag <= ClickMaxDrag) {
                 // A right click, not a zoom: offer to copy the annotation under the mouse.
                 set_action(NO_ACTION);
-                if (event->button() == Qt::RightButton)
-                    show_annotation_menu(event->pos());
+                if (event->button() == Qt::RightButton) {
+                    if (!show_cursor_menu_at(event->pos()))
+                        show_annotation_menu(event->pos());
+                }
                 break;
             }
             {
@@ -1629,6 +1631,30 @@ void Viewport::onLogicMouseRelease(QMouseEvent *event)
         default:
             break;
     }
+}
+
+bool Viewport::show_cursor_menu_at(const QPoint &pos)
+{
+    if (!_view.cursors_shown())
+        return false;
+
+    // The nearest cursor line within reach.
+    Cursor *near = NULL;
+    int64_t best = HitCursorMargin + 1;
+
+    for (auto c : _view.get_cursorList()) {
+        const int64_t d = qAbs((int64_t)_view.index2pixel(c->index()) - pos.x());
+        if (d < best) {
+            best = d;
+            near = c;
+        }
+    }
+
+    if (near == NULL)
+        return false;
+
+    _view.show_cursor_menu(near, QCursor::pos());
+    return true;
 }
 
 void Viewport::onDsoMouseRelease(QMouseEvent *event)
