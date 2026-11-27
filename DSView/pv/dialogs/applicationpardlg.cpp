@@ -77,15 +77,17 @@ public:
     }
 };
 
-// Makes the scroll area shorter when the dialog would be taller than the
-// free area of its screen, so that OK and Cancel stay reachable on small or
-// highly scaled screens. This runs on the dialog's show event: the layouts
-// are set up by then, and the dialog is centred on screen afterwards.
+// Fits the dialog to the free area of its screen, so that OK and Cancel
+// stay reachable on small or highly scaled screens: the two columns go one
+// under the other when they are wider than the screen, and the scroll area
+// gets shorter when the dialog is taller. This runs on the dialog's show
+// event: the layouts are set up by then, and the dialog is centred on screen
+// afterwards.
 class FitToScreenFilter : public QObject
 {
 public:
-    FitToScreenFilter(QScrollArea *scroll, QWidget *screenRef)
-        : _scroll(scroll), _screenRef(screenRef)
+    FitToScreenFilter(QScrollArea *scroll, QBoxLayout *columns, QWidget *screenRef)
+        : _scroll(scroll), _columns(columns), _screenRef(screenRef)
     {
     }
 
@@ -122,6 +124,13 @@ private:
             avail -= dlg->style()->pixelMetric(QStyle::PM_TitleBarHeight, NULL, dlg);
         }
         relayout(dlg);
+
+        if (dlg->width() > screen->availableGeometry().width()
+            && _columns->direction() != QBoxLayout::TopToBottom){
+            _columns->setDirection(QBoxLayout::TopToBottom);
+            relayout(dlg);
+        }
+
         if (dlg->height() <= avail){
             return;
         }
@@ -155,6 +164,7 @@ private:
     }
 
     QScrollArea *_scroll;
+    QBoxLayout  *_columns;
     QWidget     *_screenRef;
 };
 
@@ -262,9 +272,20 @@ bool ApplicationParamDlg::ShowDlg(QWidget *parent)
     DSDialog dlg(parent, true, true);
     dlg.setTitle(L_S(STR_PAGE_DLG, S_ID(IDS_DLG_DISPLAY_OPTIONS), "Display options"));
 
-    QVBoxLayout *lay = new QVBoxLayout();
+    // Two columns: the logic analyzer on the left, the other groups on the
+    // right. FitToScreenFilter puts them one under the other on a narrow
+    // screen.
+    QVBoxLayout *leftCol = new QVBoxLayout();
+    QVBoxLayout *rightCol = new QVBoxLayout();
+    for (QVBoxLayout *col : {leftCol, rightCol}){
+        col->setContentsMargins(0,0,0,0);
+        col->setSpacing(8);
+    }
+    QBoxLayout *lay = new QBoxLayout(QBoxLayout::LeftToRight);
     lay->setContentsMargins(0,10,0,20);
     lay->setSpacing(8);
+    lay->addLayout(leftCol);
+    lay->addLayout(rightCol);
 
     //show config
     AppConfig &app = AppConfig::Instance(); 
@@ -545,7 +566,7 @@ bool ApplicationParamDlg::ShowDlg(QWidget *parent)
         + logicLay->contentsMargins().left()
         + logicLay->contentsMargins().right()
         + 1 );
-    lay->addWidget(logicGroup);
+    leftCol->addWidget(logicGroup);
 
     // Logic trace colours group
     QGroupBox *colorGroup = new QGroupBox(L_S(STR_PAGE_DLG, S_ID(IDS_DLG_GROUP_LOGIC_COLORS), "Logic trace colors"));
@@ -557,19 +578,21 @@ bool ApplicationParamDlg::ShowDlg(QWidget *parent)
     const QString highTitle = L_S(STR_PAGE_DLG, S_ID(IDS_DLG_HIGH_LEVEL_COLOR), "High level color");
     const QString lowTitle = L_S(STR_PAGE_DLG, S_ID(IDS_DLG_LOW_LEVEL_COLOR), "Low level color");
     const QString fillTitle = L_S(STR_PAGE_DLG, S_ID(IDS_DLG_FILL_COLOR), "Fill color");
-    // One row per colour: its swatch, then the switch that turns it on, so
-    // each level can keep the channel colour or take its own.
-    colorLay->addWidget(new QLabel(highTitle), 0, 0, Qt::AlignLeft);
-    colorLay->addWidget(bt_highColor, 0, 1, Qt::AlignRight);
-    colorLay->addWidget(ck_colorLogicHigh, 0, 2, Qt::AlignRight);
-    colorLay->addWidget(new QLabel(lowTitle), 1, 0, Qt::AlignLeft);
-    colorLay->addWidget(bt_lowColor, 1, 1, Qt::AlignRight);
-    colorLay->addWidget(ck_colorLogicLow, 1, 2, Qt::AlignRight);
-    colorLay->addWidget(new QLabel(L_S(STR_PAGE_DLG, S_ID(IDS_DLG_FILL_LOGIC_HIGH), "Shade high levels")), 2, 0, Qt::AlignLeft);
-    colorLay->addWidget(bt_fillColor, 2, 1, Qt::AlignRight);
-    colorLay->addWidget(ck_fillLogicHigh, 2, 2, Qt::AlignRight);
-    colorLay->addWidget(bt_resetColors, 3, 1, 1, 2, Qt::AlignRight);
-    lay->addWidget(colorGroup);
+
+    // One row per colour: the swatch, then the switch that turns it on.
+    auto add_color_row = [colorLay](int row, const QString &title, QPushButton *btn, QCheckBox *ck) {
+        QHBoxLayout *hl = new QHBoxLayout();
+        hl->setContentsMargins(0,0,0,0);
+        hl->addWidget(btn);
+        hl->addWidget(ck);
+        colorLay->addWidget(new QLabel(title), row, 0, Qt::AlignLeft);
+        colorLay->addLayout(hl, row, 1, Qt::AlignRight);
+    };
+    add_color_row(0, highTitle, bt_highColor, ck_colorLogicHigh);
+    add_color_row(1, lowTitle, bt_lowColor, ck_colorLogicLow);
+    add_color_row(2, L_S(STR_PAGE_DLG, S_ID(IDS_DLG_FILL_LOGIC_HIGH), "Shade high levels"), bt_fillColor, ck_fillLogicHigh);
+    colorLay->addWidget(bt_resetColors, 3, 0, 1, 2, Qt::AlignRight);
+    rightCol->addWidget(colorGroup);
 
     auto pick_color = [&dlg](QPushButton *btn, const QString &title, bool alpha = false) {
         QColorDialog::ColorDialogOptions options;
@@ -612,7 +635,7 @@ bool ApplicationParamDlg::ShowDlg(QWidget *parent)
     dsoLay->addWidget(spinBox_dsoLineWidth, 1, 1, Qt::AlignRight);
     dsoLay->addWidget(new QLabel(L_S(STR_PAGE_DLG, S_ID(IDS_DLG_DSO_PERSISTENCE), "Persistence (fade-out time)")), 2, 0, Qt::AlignLeft);
     dsoLay->addWidget(spinBox_dsoPersistence, 2, 1, Qt::AlignRight);
-    lay->addWidget(dsoGroup);
+    rightCol->addWidget(dsoGroup);
 
     //UI
     QGroupBox *uiGroup = new QGroupBox(L_S(STR_PAGE_DLG, S_ID(IDS_DLG_GROUP_UI), "UI"));
@@ -631,7 +654,11 @@ bool ApplicationParamDlg::ShowDlg(QWidget *parent)
     uiLay->addWidget(ck_antialias, 3, 1, Qt::AlignRight);
     uiLay->addWidget(new QLabel(L_S(STR_PAGE_DLG, S_ID(IDS_DLG_DONT_ASK_SAVE_ON_EXIT), "Do not ask to save captured data")), 4, 0, Qt::AlignLeft);
     uiLay->addWidget(ck_dontAskSaveOnExit, 4, 1, Qt::AlignRight);
-    lay->addWidget(uiGroup);
+    rightCol->addWidget(uiGroup);
+
+    // A column shorter than the other keeps its groups at the top.
+    leftCol->addStretch(1);
+    rightCol->addStretch(1);
 
     // Waveform view group: aids drawn over the traces
     QGroupBox *viewGroup = new QGroupBox(L_S(STR_PAGE_DLG, S_ID(IDS_DLG_GROUP_WAVEFORM_VIEW), "Waveform view"));
@@ -656,7 +683,7 @@ bool ApplicationParamDlg::ShowDlg(QWidget *parent)
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll->setWidgetResizable(true);
     scroll->setWidget(content);
-    FitToScreenFilter fitFilter(scroll, parent);
+    FitToScreenFilter fitFilter(scroll, lay, parent);
     dlg.installEventFilter(&fitFilter);
 
     dlg.layout()->addWidget(scroll);
