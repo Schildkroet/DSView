@@ -61,17 +61,15 @@ This fork tracks upstream DSView and adds the following.
 
 See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the full per-version change list.
 
-Several of the display and decoder changes come from
-[lucapandolfini/DSView](https://github.com/lucapandolfini/DSView) and the
-event/state search from [mrehkopf/DSView](https://github.com/mrehkopf/DSView).
-
 # Status
 
-The DSView software is in a usable state and has official tarball releases. However, it is still a work in progress. Some basic functionality is available and working, but other things are always on the TODO list.
+This fork is in active development and usable day to day.
+
+Logic analyzer, oscilloscope and protocol decoder features work as described above. Bug reports and pull requests are welcome.
 
 # Download
 
-Pre-built binaries are available on the [releases page](https://github.com/Schildkroet/DSView/releases).
+Pre-built binaries are published on the [releases page](https://github.com/Schildkroet/DSView/releases) for Linux (`.deb` and AppImage) and Windows.
 
 # Useful links
 
