@@ -37,6 +37,10 @@ in headless mode it exits with status 2. A socket file left behind by a
 crashed DSView is replaced. An analyzer can only be open in one DSView at a
 time.
 
+On Linux, the udev rule gives the user logged in at the machine access to the
+analyzer. A DSView started over SSH or from a service needs the user in the
+`plugdev` group instead (`sudo usermod -aG plugdev USER`, then log in again).
+
 To stop a headless DSView, run `dsview-ctl quit` or send it Ctrl-C or SIGTERM.
 These take the normal exit path, which saves the device profile and releases the
 analyzer. A headless DSView doesn't save the window layout. `quit` doesn't ask
