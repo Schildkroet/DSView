@@ -275,6 +275,9 @@ void StoreSession::save_logic(pv::data::LogicSnapshot *logic_snapshot)
         _unit_count = end_index / 8 * to_save_probes;
     }
 
+    // end_block is 0 both for "no end" and for an end in the first block.
+    const bool has_end = end_index > 0;
+
     for(auto s : _session->get_signals()) 
     { 
         int ch_type = s->get_type();
@@ -292,7 +295,7 @@ void StoreSession::save_logic(pv::data::LogicSnapshot *logic_snapshot)
             if (i < start_block){
                 continue;
             }
-            if (i > end_block && end_block > 0){
+            if (has_end && i > end_block){
                 break;
             }
 
@@ -301,7 +304,7 @@ void StoreSession::save_logic(pv::data::LogicSnapshot *logic_snapshot)
             uint64_t block_size = logic_snapshot->get_block_size(i);
             bool need_malloc = (block_buf == NULL);
 
-            if (i == end_block && end_offset / 8 < block_size && end_offset > 0){
+            if (has_end && i == end_block && end_offset / 8 < block_size){
                 block_size = end_offset / 8;
             }
 
@@ -311,7 +314,11 @@ void StoreSession::save_logic(pv::data::LogicSnapshot *logic_snapshot)
                 }
                 block_size -= start_offset / 8;
             }
-                
+
+            // A range ending on a block boundary leaves nothing of that block.
+            if (has_end && i == end_block && block_size == 0)
+                break;
+
             if (need_malloc) {
                 block_buf = (uint8_t *)malloc(block_size);
                 if (block_buf == NULL) {
