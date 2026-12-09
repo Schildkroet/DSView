@@ -48,6 +48,10 @@ public:
     // Closes DSView as the window's close button does, but without asking
     // to save captured data.
     virtual void control_quit() = 0;
+    // Switches the device's work mode (LOGIC, DSO, ANALOG), as the mode
+    // button in the toolbar does. The caller checks that the device offers
+    // the mode and that no capture runs.
+    virtual void control_switch_mode(int mode) = 0;
 };
 
 } // namespace control

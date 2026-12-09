@@ -475,6 +475,7 @@ void ControlServer::dispatch(const Call &call, const QString &method, const QJso
         {"server.quit",     &ControlServer::m_server_quit},
         {"device.list",     &ControlServer::m_device_list},
         {"device.select",   &ControlServer::m_device_select},
+        {"device.mode",     &ControlServer::m_device_mode},
         {"config.list",     &ControlServer::m_config_list},
         {"config.get",      &ControlServer::m_config_get},
         {"config.set",      &ControlServer::m_config_set},
@@ -653,6 +654,11 @@ QJsonObject ControlServer::device_info()
     dev["driver"] = _device->driver_name();
     dev["type"] = _device->is_hardware() ? "hardware" : _device->is_demo() ? "demo" : "file";
     dev["mode"] = mode_name(_device->get_work_mode());
+
+    QJsonArray modes;
+    for (const GSList *l = _device->get_device_mode_list(); l; l = l->next)
+        modes.append(mode_name(((const sr_dev_mode *)l->data)->mode));
+    dev["modes"] = modes;
 
     if (_device->is_file())
         dev["path"] = _device->path();
@@ -841,6 +847,49 @@ void ControlServer::m_device_list(const Call &call, const QJsonObject &params)
 
     QJsonObject r;
     r["devices"] = devices;
+    reply(call, r);
+}
+
+void ControlServer::m_device_mode(const Call &call, const QJsonObject &params)
+{
+    // Without "mode" it only reports the current and the available modes.
+    if (!params.contains("mode")){
+        if (!check_ready(call, false, true))
+            return;
+        QJsonObject r;
+        r["device"] = device_info();
+        reply(call, r);
+        return;
+    }
+
+    if (!check_ready(call, false) || !check_not_file(call))
+        return;
+
+    const QString want = params.value("mode").toString().trimmed().toLower();
+    int mode = -1;
+    QStringList names;
+    for (const GSList *l = _device->get_device_mode_list(); l; l = l->next){
+        const int m = ((const sr_dev_mode *)l->data)->mode;
+        names.append(mode_name(m));
+        if (want == mode_name(m))
+            mode = m;
+    }
+    if (mode < 0){
+        QJsonObject data;
+        data["modes"] = QJsonArray::fromStringList(names);
+        reply_error(call, ErrInvalidParams,
+            QString("This device offers the modes: %1.").arg(names.join(", ")), data);
+        return;
+    }
+
+    if (mode != _device->get_work_mode()){
+        _host->control_switch_mode(mode);
+        _stop_requested = false;
+        _capture_error.clear();
+    }
+
+    QJsonObject r;
+    r["device"] = device_info();
     reply(call, r);
 }
 

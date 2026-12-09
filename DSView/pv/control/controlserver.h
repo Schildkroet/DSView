@@ -162,6 +162,7 @@ private:
     void m_server_quit(const Call &call, const QJsonObject &params);
     void m_device_list(const Call &call, const QJsonObject &params);
     void m_device_select(const Call &call, const QJsonObject &params);
+    void m_device_mode(const Call &call, const QJsonObject &params);
     void m_config_list(const Call &call, const QJsonObject &params);
     void m_config_get(const Call &call, const QJsonObject &params);
     void m_config_set(const Call &call, const QJsonObject &params);

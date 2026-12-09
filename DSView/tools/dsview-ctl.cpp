@@ -60,6 +60,7 @@ const char *usage_text =
 "  quit                        Close DSView\n"
 "  devices                     List devices\n"
 "  select INDEX|NAME           Switch to another device\n"
+"  mode [logic|dso|analog]     Show the device's modes, or switch its mode\n"
 "  config                      List the options, their values and choices\n"
 "  config load FILE|--default  Load a configuration file (.dsc): options,\n"
 "                              channels, trigger and decoders; --default\n"
@@ -448,6 +449,14 @@ int main(int argc, char *argv[])
             return ExitError;
         print_json(stdout, result);
         return ExitOk;
+    }
+
+    if (cmd == "mode"){
+        if (args.size() > 1)
+            return usage_error("mode takes at most one mode");
+        if (!args.isEmpty())
+            params["mode"] = args.first();
+        return simple("device.mode");
     }
 
     if (cmd == "select"){

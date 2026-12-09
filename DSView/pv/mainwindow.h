@@ -208,6 +208,7 @@ private:
     QString control_default_config() override;
     ISessionDataGetter *control_session_data() override;
     void control_quit() override;
+    void control_switch_mode(int mode) override;
 
 private: 
 	pv::view::View          *_view;

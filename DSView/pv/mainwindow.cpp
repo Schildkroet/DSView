@@ -1279,6 +1279,16 @@ namespace pv
             QCoreApplication::quit();
     }
 
+    void MainWindow::control_switch_mode(int mode)
+    {
+        // As DevMode::on_mode_change(), minus the stop: the caller has
+        // checked that no capture runs.
+        _session->session_save();
+        _session->switch_work_mode(mode);
+        // The mode button shows the new mode.
+        _view->set_device();
+    }
+
     bool MainWindow::save_config_to_file(QString name)
     {
         if (name == ""){

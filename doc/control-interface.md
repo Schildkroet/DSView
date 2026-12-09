@@ -62,6 +62,7 @@ dsview-ctl quit
 | `quit` | Close DSView, without asking to save captured data |
 | `devices` | List devices |
 | `select INDEX\|NAME` | Switch device. NAME can be the device name, its unique id, or `name [id]` as the GUI shows it |
+| `mode [MODE]` | Show the device's current and available modes, or switch to `logic`, `dso` or `analog`, as the mode button in the toolbar does |
 | `config` | All options with their values and choices |
 | `config load FILE` | Load a configuration file. `--default` instead of FILE loads the device's default configuration |
 | `config save FILE` | Save the configuration to a file |
@@ -458,7 +459,8 @@ non-interactively, such as a hardware error. In an error reply they are in
 | `server.info` | | `name`, `version`, `protocol` (1), `pid`, `socket`, `headless`, `non_interactive`, `state`, `device` |
 | `server.quit` | | `quitting`. DSView exits after replying, without asking to save captured data |
 | `device.list` | | `devices`: `index`, `name`, `unique_id`, `active` |
-| `device.select` | `index` or `name` | `device`: `name`, `driver`, `type` (`hardware`, `demo`, `file`), `mode`, `path` for a file. For a data file also `status`, once its data is loaded |
+| `device.mode` | `mode` (optional: `logic`, `dso`, `analog`) | `device`, as for `device.select`. Without `mode` it only reports |
+| `device.select` | `index` or `name` | `device`: `name`, `driver`, `type` (`hardware`, `demo`, `file`), `mode`, `modes` (the modes the device offers), `path` for a file. For a data file also `status`, once its data is loaded |
 | `config.list` | | `options`: `key`, `label`, `type`, `value`, `choices`, `unit`, `min`, `max`, `read_only` |
 | `config.get` | `keys` (optional list) | `values`: key → value |
 | `config.set` | key → value | `applied` (what was set, after rounding), `values` |
@@ -506,8 +508,10 @@ non-interactively, such as a hardware error. In an error reply they are in
 ## Limitations
 
 - **Modes:** logic analyzer mode only. With an oscilloscope, the info,
-  device and status calls work and the rest return error 3.
-- **Not yet available:** serial trigger settings and switching the device mode.
+  device, mode and status calls work and the rest return error 3. A device
+  with several modes, such as the MSO-E8, can be switched to logic mode with
+  `mode logic`.
+- **Not yet available:** serial trigger settings.
 - **Decoders** can't be changed once added; remove one and add it again. The
   display format of numbers in annotations is set in the GUI.
 - **Persistence:** settings changed through the control interface are kept
