@@ -207,6 +207,7 @@ private:
     bool control_store_config(const QString &path) override;
     QString control_default_config() override;
     ISessionDataGetter *control_session_data() override;
+    void control_quit() override;
 
 private: 
 	pv::view::View          *_view;
@@ -261,6 +262,7 @@ private:
     bool            _is_auto_switch_device;
     high_resolution_clock::time_point _last_key_press_time;
     bool            _is_save_confirm_msg;
+    bool            _control_quitting;
     QString         _pattern_mode;
     QWidget         *_frame;
     DsTimer         _delay_prop_msg_timer;
