@@ -1095,7 +1095,12 @@ void StoreSession::export_exec(data::Snapshot *snapshot)
         // end_block is 0 both for "no end" and for an end in the first block.
         const bool has_end = end_index > 0;
 
-        for (int blk = 0; !_canceled  &&  blk < blk_num; blk++) {           
+        // The blocks hold whole bytes, so the last one can carry up to 7
+        // bits past the data; don't hand those on as samples.
+        uint64_t samples_left = (has_end ? end_index : logic_snapshot->get_ring_sample_count())
+                                - start_index;
+
+        for (int blk = 0; !_canceled && samples_left > 0 && blk < blk_num; blk++) {
             buf_vec.clear();
             buf_sample.clear();
 
@@ -1151,10 +1156,14 @@ void StoreSession::export_exec(data::Snapshot *snapshot)
                 return;
             }
 
-            for(uint64_t i = 0; !_canceled && i < buf_sample_num; i+=usize){
+            for(uint64_t i = 0; !_canceled && samples_left > 0 && i < buf_sample_num; i+=usize){
                 if(buf_sample_num - i < usize){
                     size = buf_sample_num - i;
                 }
+                if (size > samples_left){
+                    size = samples_left;
+                }
+                samples_left -= size;
 
                 memset(xbuf, 0, size * unitsize);
 

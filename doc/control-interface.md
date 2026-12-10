@@ -241,7 +241,8 @@ where.
 
 `capture.start` uses the trigger (see [Triggers](#triggers)). With `instant` it
 starts at once and ignores the trigger, like the Instant button. Repeat and loop mode are
-switched to single mode, since only single captures end on their own.
+switched to single mode, since only single captures end on their own. DSView stays in
+single mode afterwards, also in the GUI.
 
 | Call | Timeout behaviour |
 | --- | --- |

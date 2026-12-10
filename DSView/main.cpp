@@ -54,8 +54,11 @@ static volatile sig_atomic_t quit_signal = 0;
 
 static void on_quit_signal(int sig)
 {
-	if (quit_signal)
+	if (quit_signal){
 		std::signal(sig, SIG_DFL);
+		std::raise(sig);
+		return;
+	}
 	quit_signal = 1;
 }
 #endif 
