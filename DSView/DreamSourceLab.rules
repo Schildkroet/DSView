@@ -1,5 +1,3 @@
 # DreamSourceLab USB devices (DSLogic, DSCope, MSO-E8).
 # uaccess: the user logged in at the local seat gets access.
-# plugdev: for access without a local login, e.g. DSView --headless over SSH
-# or from a service; add the user to the group (sudo usermod -aG plugdev USER).
-SUBSYSTEM=="usb", ATTRS{idVendor}=="2a0e", TAG+="uaccess", GROUP="plugdev", MODE="0660"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="2a0e", TAG+="uaccess"

@@ -1219,6 +1219,9 @@ void MainFrame::show_driver_hint_once()
     // every Linux packaging (system install, .deb, AppImage - see the
     // install() rule in CMakeLists.txt); a plain uninstalled dev build won't
     // have it, so fall back to printing the one-line rule to create by hand.
+    // Both use uaccess, which works on every distribution. The file needs
+    // its 60- prefix: uaccess only works in a rule that runs before
+    // systemd's 73-seat-late.rules.
     const QString bundled = QCoreApplication::applicationDirPath()
         + "/../share/DSView/DreamSourceLab.rules";
 
@@ -1227,8 +1230,9 @@ void MainFrame::show_driver_hint_once()
             "DreamSourceLab hardware needs a udev rule granting USB access, "
             "which was not found on this system (this is normal when running "
             "the AppImage). To install it, run:\n\n"
-            "sudo cp \"%1\" /etc/udev/rules.d/ && "
-            "sudo udevadm control --reload-rules"))
+            "sudo cp \"%1\" /etc/udev/rules.d/60-dreamsourcelab.rules && "
+            "sudo udevadm control --reload-rules && "
+            "sudo udevadm trigger --subsystem-match=usb"))
             .arg(bundled);
     } else {
         text = L_S(STR_PAGE_MSG, S_ID(IDS_MSG_DRIVER_HINT_LINUX),
@@ -1236,7 +1240,7 @@ void MainFrame::show_driver_hint_once()
             "which was not found on this system. Create "
             "/etc/udev/rules.d/60-dreamsourcelab.rules with the following "
             "line, then run 'sudo udevadm control --reload-rules':\n\n"
-            "SUBSYSTEM==\"usb\", ATTRS{idVendor}==\"2a0e\", MODE=\"0666\"");
+            "SUBSYSTEM==\"usb\", ATTRS{idVendor}==\"2a0e\", TAG+=\"uaccess\"");
     }
 #endif
 

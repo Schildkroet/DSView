@@ -79,6 +79,18 @@ Step3: Building
  $ cmake --build build -j "$(nproc)"
  $ sudo cmake --install build
 
+USB access (Linux)
+------------------
+
+The install puts a udev rule in place (60-dreamsourcelab.rules). It gives the
+user logged in at the machine access to the analyzer (uaccess), and members
+of one group access without a local login, for example DSView --headless
+over SSH. The group is plugdev by default (Debian, Ubuntu); set it for your
+distribution, or leave it empty for uaccess only:
+ $ cmake -S . -B build -DDSVIEW_UDEV_GROUP=uucp     (Arch Linux)
+ $ cmake -S . -B build -DDSVIEW_UDEV_GROUP=         (uaccess only)
+Then add the user to that group: sudo usermod -aG <group> USER
+
 Debian package (Debian, Ubuntu and derivatives)
 -----------------------------------------------
 

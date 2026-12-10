@@ -389,11 +389,11 @@
     },
     {
         "id": "IDS_MSG_DRIVER_HINT_LINUX",
-        "text": "DreamSourceLab-Hardware benötigt eine udev-Regel, die den USB-Zugriff erlaubt. Sie wurde auf diesem System nicht gefunden. Legen Sie /etc/udev/rules.d/60-dreamsourcelab.rules mit der folgenden Zeile an und führen Sie dann 'sudo udevadm control --reload-rules' aus:\n\nSUBSYSTEM==\"usb\", ATTRS{idVendor}==\"2a0e\", MODE=\"0666\""
+        "text": "DreamSourceLab-Hardware benötigt eine udev-Regel, die den USB-Zugriff erlaubt. Sie wurde auf diesem System nicht gefunden. Legen Sie /etc/udev/rules.d/60-dreamsourcelab.rules mit der folgenden Zeile an und führen Sie dann 'sudo udevadm control --reload-rules' aus:\n\nSUBSYSTEM==\"usb\", ATTRS{idVendor}==\"2a0e\", TAG+=\"uaccess\""
     },
     {
         "id": "IDS_MSG_DRIVER_HINT_LINUX_BUNDLED",
-        "text": "DreamSourceLab-Hardware benötigt eine udev-Regel, die den USB-Zugriff erlaubt. Sie wurde auf diesem System nicht gefunden (das ist normal, wenn das AppImage läuft). Zum Installieren führen Sie aus:\n\nsudo cp \"%1\" /etc/udev/rules.d/ && sudo udevadm control --reload-rules"
+        "text": "DreamSourceLab-Hardware benötigt eine udev-Regel, die den USB-Zugriff erlaubt. Sie wurde auf diesem System nicht gefunden (das ist normal, wenn das AppImage läuft). Zum Installieren führen Sie aus:\n\nsudo cp \"%1\" /etc/udev/rules.d/60-dreamsourcelab.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=usb"
     },
     {
         "id": "IDS_MSG_DRIVER_HINT_TITLE",

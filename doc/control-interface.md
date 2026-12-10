@@ -39,7 +39,9 @@ time.
 
 On Linux, the udev rule gives the user logged in at the machine access to the
 analyzer. A DSView started over SSH or from a service needs the user in the
-`plugdev` group instead (`sudo usermod -aG plugdev USER`, then log in again).
+group the rule names instead: `plugdev` by default, `uucp` on Arch Linux
+(`sudo usermod -aG GROUP USER`, then log in again). The group is set
+when DSView is built, with `-DDSVIEW_UDEV_GROUP=...`; see [INSTALL](../INSTALL).
 
 To stop a headless DSView, run `dsview-ctl quit` or send it Ctrl-C or SIGTERM.
 These take the normal exit path, which saves the device profile and releases the

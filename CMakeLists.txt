@@ -772,12 +772,36 @@ else()
 
         add_compile_definitions(_DEFAULT_SOURCE)
 
+        # USB access for DreamSourceLab devices: uaccess for the user at the
+        # local seat, plus DSVIEW_UDEV_GROUP for access without a local login
+        # (DSView --headless over SSH or from a service). The group differs
+        # between distributions: plugdev on Debian/Ubuntu, uucp on Arch.
+        # Empty installs a uaccess-only rule. The rule needs its 60- prefix:
+        # uaccess only works in a rule that runs before 73-seat-late.rules.
+        # DreamSourceLab.rules holds the uaccess-only rule; the installed one
+        # adds the group, if there is one.
+        set(DSVIEW_UDEV_GROUP "plugdev" CACHE STRING
+            "Group given access to DreamSourceLab USB devices next to uaccess (plugdev on Debian/Ubuntu, uucp on Arch); empty for uaccess only")
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS DSView/DreamSourceLab.rules)
+        file(READ DSView/DreamSourceLab.rules DS_UDEV_RULE)
+        if(NOT DSVIEW_UDEV_GROUP STREQUAL "")
+            if(NOT DSVIEW_UDEV_GROUP MATCHES "^[a-z_][a-z0-9_-]*$")
+                message(FATAL_ERROR "DSVIEW_UDEV_GROUP \"${DSVIEW_UDEV_GROUP}\" is not a valid group name.")
+            endif()
+            string(REPLACE "SUBSYSTEM==" "# ${DSVIEW_UDEV_GROUP}: for access without a local login, e.g. DSView --headless over\n# SSH or from a service; add the user to the group (sudo usermod -aG ${DSVIEW_UDEV_GROUP} USER).\nSUBSYSTEM=="
+                DS_UDEV_RULE "${DS_UDEV_RULE}")
+            string(REPLACE "TAG+=\"uaccess\"" "TAG+=\"uaccess\", GROUP=\"${DSVIEW_UDEV_GROUP}\", MODE=\"0660\""
+                DS_UDEV_RULE "${DS_UDEV_RULE}")
+        endif()
+        file(WRITE ${CMAKE_BINARY_DIR}/60-dreamsourcelab.rules "${DS_UDEV_RULE}")
+        message(STATUS "udev rule group: ${DSVIEW_UDEV_GROUP}")
+
         if(IS_DIRECTORY /usr/lib/udev/rules.d)
-            install(FILES DSView/DreamSourceLab.rules DESTINATION /usr/lib/udev/rules.d RENAME 60-dreamsourcelab.rules)
+            install(FILES ${CMAKE_BINARY_DIR}/60-dreamsourcelab.rules DESTINATION /usr/lib/udev/rules.d)
         elseif(IS_DIRECTORY /lib/udev/rules.d)
-            install(FILES DSView/DreamSourceLab.rules DESTINATION /lib/udev/rules.d RENAME 60-dreamsourcelab.rules)
+            install(FILES ${CMAKE_BINARY_DIR}/60-dreamsourcelab.rules DESTINATION /lib/udev/rules.d)
         elseif(IS_DIRECTORY /etc/udev/rules.d)
-            install(FILES DSView/DreamSourceLab.rules DESTINATION /etc/udev/rules.d RENAME 60-dreamsourcelab.rules)
+            install(FILES ${CMAKE_BINARY_DIR}/60-dreamsourcelab.rules DESTINATION /etc/udev/rules.d)
         endif()
 
         # Also ship a copy alongside the app itself (share/DSView, same as the
@@ -787,6 +811,8 @@ else()
         # an AppImage user has access to. MainFrame::show_driver_hint_once()
         # looks for it here to give AppImage users a one-time copy-paste fix
         # when the system-wide rule (installed above) isn't present.
+        # This copy is for any distribution (the AppImage runs on all of
+        # them), so it is the uaccess-only rule.
         install(FILES DSView/DreamSourceLab.rules DESTINATION share/DSView)
 
     endif()
