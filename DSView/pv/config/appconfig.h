@@ -89,6 +89,7 @@ struct AppOptions
     float fontSize;
     float traceHeightFactor;
     QString rulerTimeUnits;
+    bool rulerTimeFromStart; // logic: times count from the capture start, not the trigger
     bool antialias;
     int minDecoderFontWidthPercent;
     int maxDecoderFontWidthPercent;
