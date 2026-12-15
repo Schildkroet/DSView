@@ -35,7 +35,7 @@ This fork tracks upstream DSView and adds the following.
 - **Sample points** drawn on logic and oscilloscope traces when zoomed in far enough (can be turned off), and faster oscilloscope drawing at long time/div.
 - **Logic trace colours** — draw the high and low levels in their own colours.
 - **Time bar** — a thin bar above the ruler that stands for the whole capture, to browse and zoom through it.
-- **Count time from the capture start** — an option to show the ruler, cursors, time bar and search results from the first sample instead of from the trigger, matching the timestamps in an exported VCD file.
+- **Count time from the capture start** — an option to show the ruler, cursors, time bar and search results from the first sample instead of from the trigger, matching the timestamps in an exported VCD file, whose header comment names the trigger with its sample number and timestamp.
 - **Jump to the search and trigger cursors** from the Measurement tab and the ruler's right-click cursor list.
 - **Cursor bands** — a shaded band and a time/frequency label between each cursor pair, and compact labels when cursors are close together.
 - **Measurement box** — hover, edge-count and edge-to-edge measurements in one clear box that stays inside the view.
