@@ -460,10 +460,6 @@
         "text": "高级触发模式"
     },
     {
-        "id": "IDS_DLG_TRIGGER_POSITION",
-        "text": "触发位置： "
-    },
-    {
         "id": "IDS_DLG_TOTAL_TRIGGER_STAGES",
         "text": "总触发等级： "
     },
@@ -852,6 +848,302 @@
         "text": "滚动"
     },
     {
+        "id": "IDS_DLG_BUS_TITLE",
+        "text": "并行总线"
+    },
+    {
+        "id": "IDS_DLG_BUS_APPLY",
+        "text": "应用"
+    },
+    {
+        "id": "IDS_DLG_BUS_VALUE_HELP",
+        "text": "十六进制值（可选 0x 前缀）。应用时仅替换数据通道的触发条件。"
+    },
+    {
+        "id": "IDS_DLG_BUS_PATTERN0",
+        "text": "模式 0"
+    },
+    {
+        "id": "IDS_DLG_BUS_PATTERN1",
+        "text": "模式 1"
+    },
+    {
+        "id": "IDS_DLG_BUS_NAME",
+        "text": "%1（%2 位）"
+    },
+    {
+        "id": "IDS_DLG_BUS_VALUE",
+        "text": "总线十六进制值"
+    },
+    {
+        "id": "IDS_DLG_BUS_EMPTY",
+        "text": "请在并行解码器中分配至少一个数据通道。"
+    },
+    {
+        "id": "IDS_DLG_BUS_INVALID",
+        "text": "请输入十六进制值，例如 0xA5。"
+    },
+    {
+        "id": "IDS_DLG_BUS_RANGE",
+        "text": "该值超出了此总线的位宽。"
+    },
+    {
+        "id": "IDS_DLG_BUS_UNMAPPED",
+        "text": "未分配的总线位必须为零，与解码器保持一致。"
+    },
+    {
+        "id": "IDS_DLG_BUS_UNAVAILABLE",
+        "text": "已映射的通道被禁用或在当前设备模式下不可用。"
+    },
+    {
+        "id": "IDS_DLG_BUS_PARTIAL",
+        "text": "只有主分析仪可以触发，因此触发条件忽略 %1，无论这些位的电平如何都会触发。十六进制值中被忽略的位显示为 0。"
+    },
+    {
+        "id": "IDS_DLG_BUS_NO_TRIGGER",
+        "text": "该总线的所有通道都位于次分析仪上，而次分析仪无法触发。"
+    },
+    {
+        "id": "IDS_DLG_BUS_CONFLICT",
+        "text": "两个总线位要求同一通道具有不同电平。"
+    },
+    {
+        "id": "IDS_DLG_BUS_SIMPLE",
+        "text": "简单触发 · 十六进制"
+    },
+    {
+        "id": "IDS_DLG_BUS_STAGE",
+        "text": "阶段 %1 · %2 · %3"
+    },
+    {
+        "id": "IDS_DLG_BUS_SELECT_STAGE",
+        "text": "请选择已启用的阶段触发。"
+    },
+    {
+        "id": "IDS_DLG_BUS_CUSTOM",
+        "text": "自定义"
+    },
+    {
+        "id": "IDS_DLG_BUS_CONFIGURE",
+        "text": "请配置并行解码器以输入总线触发值。"
+    },
+    {
+        "id": "IDS_DLG_BUS_ACQUIRING",
+        "text": "采集期间无法编辑总线触发。"
+    },
+    {
+        "id": "IDS_DLG_BUS_TARGET",
+        "text": "总线值适用于简单触发和已启用的阶段模式。"
+    },
+    {
+        "id": "IDS_DLG_BUS_CUSTOM_HELP",
+        "text": "当前位包含边沿或无关值。输入十六进制值以将其替换为电平。"
+    },
+    {
+        "id": "IDS_DLG_BUS_EDGES",
+        "text": "将 %1 个数据通道的边沿条件替换为电平。"
+    },
+    {
+        "id": "IDS_DLG_BUS_CHANGED",
+        "text": "总线映射已更改。请检查解码器通道并重试。"
+    },
+    {
+        "id": "IDS_DLG_BUS_CLEAR",
+        "text": "清除"
+    },
+    {
+        "id": "IDS_DLG_BUS_CLEAR_HELP",
+        "text": "将所选触发模式中此总线的数据通道设为无关。"
+    },
+    {
+        "id": "IDS_DLG_BUS_DONT_CARE",
+        "text": "无关"
+    },
+    {
+        "id": "IDS_DLG_LOGIC_STACKING",
+        "text": "逻辑堆叠"
+    },
+    {
+        "id": "IDS_DLG_ENABLE_TWO_ANALYZER_STACKING",
+        "text": "启用分析仪堆叠"
+    },
+    {
+        "id": "IDS_DLG_SHOW_SECONDARY_SYNC_CHANNEL",
+        "text": "显示次分析仪同步通道"
+    },
+    {
+        "id": "IDS_DLG_NS",
+        "text": " ns"
+    },
+    {
+        "id": "IDS_DLG_MASTER",
+        "text": "主分析仪"
+    },
+    {
+        "id": "IDS_DLG_SECONDARY",
+        "text": "次分析仪"
+    },
+    {
+        "id": "IDS_DLG_SECONDARY_SYNC_INPUT",
+        "text": "同步输入"
+    },
+    {
+        "id": "IDS_DLG_SECONDARY_MANUAL_SHIFT",
+        "text": "手动对齐"
+    },
+    {
+        "id": "IDS_DLG_STACKING_ANALYZER_COUNT",
+        "text": "分析仪数量"
+    },
+    {
+        "id": "IDS_DLG_STACKING_DEVICE",
+        "text": "设备"
+    },
+    {
+        "id": "IDS_DLG_STACKING_REFERENCE_INPUT",
+        "text": "参考输入"
+    },
+    {
+        "id": "IDS_DLG_STACKING_INPUTS_OUTSIDE",
+        "text": "请先在堆叠设置中为这些输入选择其他通道：%1"
+    },
+    {
+        "id": "IDS_DLG_STACKING_DRIFT_CORRECTION",
+        "text": "使用参考信号校正时钟漂移"
+    },
+    {
+        "id": "IDS_DLG_STACKING_REFERENCE_ALIGNMENT",
+        "text": "使用参考信号对齐"
+    },
+    {
+        "id": "IDS_DLG_STACKING_REFERENCE_EDGE",
+        "text": "参考边沿"
+    },
+    {
+        "id": "IDS_DLG_STACKING_REFERENCE_RISING",
+        "text": "上升沿"
+    },
+    {
+        "id": "IDS_DLG_STACKING_REFERENCE_FALLING",
+        "text": "下降沿"
+    },
+    {
+        "id": "IDS_DLG_STACKING_REFERENCE_BOTH",
+        "text": "两者"
+    },
+    {
+        "id": "IDS_DLG_SIGNAL_LINE_WIDTH",
+        "text": "信号线宽"
+    },
+    {
+        "id": "IDS_DLG_THICK_HIGH_LEVEL",
+        "text": "加粗高电平"
+    },
+    {
+        "id": "IDS_DLG_CHANNEL_DIVIDER",
+        "text": "通道分隔线"
+    },
+    {
+        "id": "IDS_DLG_INTEGRATE",
+        "text": "积分"
+    },
+    {
+        "id": "IDS_DLG_DIFFERENTIATE",
+        "text": "微分"
+    },
+    {
+        "id": "IDS_DLG_ABSOLUTE",
+        "text": "绝对值"
+    },
+    {
+        "id": "IDS_DLG_SQUARE",
+        "text": "平方"
+    },
+    {
+        "id": "IDS_DLG_SQRT",
+        "text": "平方根"
+    },
+    {
+        "id": "IDS_DLG_LOWPASS",
+        "text": "低通"
+    },
+    {
+        "id": "IDS_DLG_HIGHPASS",
+        "text": "高通"
+    },
+    {
+        "id": "IDS_DLG_FILTER_WIDTH",
+        "text": "滤波窗口（采样点）"
+    },
+    {
+        "id": "IDS_DLG_UNIT",
+        "text": "单位"
+    },
+    {
+        "id": "IDS_DLG_HISTOGRAM",
+        "text": "直方图 / 抖动"
+    },
+    {
+        "id": "IDS_DLG_HIST_NO_CHANNEL",
+        "text": "未选择已启用的 DSO 通道。"
+    },
+    {
+        "id": "IDS_DLG_HIST_NO_DATA",
+        "text": "没有采集到的数据。请先进行一次采集。"
+    },
+    {
+        "id": "IDS_DLG_HIST_VALUE",
+        "text": "数值分布"
+    },
+    {
+        "id": "IDS_DLG_HIST_PERIOD",
+        "text": "周期分布（抖动）"
+    },
+    {
+        "id": "IDS_DLG_HIST_NO_JITTER",
+        "text": "边沿数量不足，无法进行抖动分析。"
+    },
+    {
+        "id": "IDS_DLG_CH_MEASURE",
+        "text": "通道间测量"
+    },
+    {
+        "id": "IDS_DLG_CH_NEED_TWO",
+        "text": "请选择两个 DSO 通道。"
+    },
+    {
+        "id": "IDS_DLG_CH_NEED_DIFF",
+        "text": "请选择两个不同的通道。"
+    },
+    {
+        "id": "IDS_DLG_CH_DELAY",
+        "text": "延迟（上升）"
+    },
+    {
+        "id": "IDS_DLG_CH_SKEW",
+        "text": "偏斜（下降）"
+    },
+    {
+        "id": "IDS_DLG_CH_PHASE",
+        "text": "相位"
+    },
+    {
+        "id": "IDS_DLG_REF_SAVE",
+        "text": "保存参考"
+    },
+    {
+        "id": "IDS_DLG_REF_CLEAR",
+        "text": "全部清除"
+    },
+    {
+        "id": "IDS_DLG_REF_OPTIONS",
+        "text": "参考波形"
+    },
+    {
+        "id": "IDS_DLG_REF_STORED",
+        "text": "已保存的参考"
+    },
+    {
         "id": "IDS_DLG_DSO_PERSISTENCE",
         "text": "余辉（衰减时间）"
     },
@@ -884,68 +1176,8 @@
         "text": "放大时显示采样点"
     },
     {
-        "id": "IDS_DLG_SIGNAL_LINE_WIDTH",
-        "text": "信号线宽"
-    },
-    {
-        "id": "IDS_DLG_CHANNEL_DIVIDER",
-        "text": "通道分隔线"
-    },
-    {
         "id": "IDS_DLG_GROUP_WAVEFORM_VIEW",
         "text": "波形视图"
-    },
-    {
-        "id": "IDS_DLG_CURSOR_DELTA_BAND",
-        "text": "显示光标间时间（1-2, 3-4, ...）"
-    },
-    {
-        "id": "IDS_DLG_EXPORT_SEPARATOR",
-        "text": "分隔符： "
-    },
-    {
-        "id": "IDS_DLG_SEPARATOR_COMMA",
-        "text": "逗号（ , ）"
-    },
-    {
-        "id": "IDS_DLG_SEPARATOR_SEMICOLON",
-        "text": "分号（ ; ）"
-    },
-    {
-        "id": "IDS_DLG_SEPARATOR_TAB",
-        "text": "制表符"
-    },
-    {
-        "id": "IDS_DLG_SEPARATOR_PIPE",
-        "text": "竖线（ | ）"
-    },
-    {
-        "id": "IDS_DLG_SEPARATOR_SPACE",
-        "text": "空格"
-    },
-    {
-        "id": "IDS_DLG_EXPORT_BETWEEN_CURSORS",
-        "text": "仅导出光标之间： "
-    },
-    {
-        "id": "IDS_DLG_EXPORT_RANGE_NEED_CURSORS",
-        "text": "请先在波形上放置至少两个光标。"
-    },
-    {
-        "id": "IDS_DLG_CURSOR_BAND_SHADE",
-        "text": "高亮光标之间的区域"
-    },
-    {
-        "id": "IDS_DLG_COPY_ANNOTATION",
-        "text": "复制注释文本"
-    },
-    {
-        "id": "IDS_DLG_COPY_ANNOTATION_WITH_ROW",
-        "text": "连同行名称一起复制"
-    },
-    {
-        "id": "IDS_DLG_TIME_BAR",
-        "text": "时间条（整个采集，显示在标尺上方）"
     },
     {
         "id": "IDS_DLG_SRCH_ADD_CONDITION",
@@ -1400,104 +1632,56 @@
         "text": "时间窗口包含两端。从 1sa 开始可排除匹配本身。"
     },
     {
-        "id": "IDS_DLG_ABSOLUTE",
-        "text": "绝对值"
+        "id": "IDS_DLG_TIME_BAR",
+        "text": "时间条（整个采集，显示在标尺上方）"
     },
     {
-        "id": "IDS_DLG_CH_DELAY",
-        "text": "延迟（上升）"
+        "id": "IDS_DLG_CURSOR_DELTA_BAND",
+        "text": "显示光标间时间（1-2, 3-4, ...）"
     },
     {
-        "id": "IDS_DLG_CH_MEASURE",
-        "text": "通道间测量"
+        "id": "IDS_DLG_EXPORT_SEPARATOR",
+        "text": "分隔符： "
     },
     {
-        "id": "IDS_DLG_CH_NEED_DIFF",
-        "text": "请选择两个不同的通道。"
+        "id": "IDS_DLG_SEPARATOR_COMMA",
+        "text": "逗号（ , ）"
     },
     {
-        "id": "IDS_DLG_CH_NEED_TWO",
-        "text": "请选择两个 DSO 通道。"
+        "id": "IDS_DLG_SEPARATOR_SEMICOLON",
+        "text": "分号（ ; ）"
     },
     {
-        "id": "IDS_DLG_CH_PHASE",
-        "text": "相位"
+        "id": "IDS_DLG_SEPARATOR_TAB",
+        "text": "制表符"
     },
     {
-        "id": "IDS_DLG_CH_SKEW",
-        "text": "偏斜（下降）"
+        "id": "IDS_DLG_SEPARATOR_PIPE",
+        "text": "竖线（ | ）"
     },
     {
-        "id": "IDS_DLG_DIFFERENTIATE",
-        "text": "微分"
+        "id": "IDS_DLG_SEPARATOR_SPACE",
+        "text": "空格"
     },
     {
-        "id": "IDS_DLG_FILTER_WIDTH",
-        "text": "滤波窗口（采样点）"
+        "id": "IDS_DLG_EXPORT_BETWEEN_CURSORS",
+        "text": "仅导出光标之间： "
     },
     {
-        "id": "IDS_DLG_HIGHPASS",
-        "text": "高通"
+        "id": "IDS_DLG_EXPORT_RANGE_NEED_CURSORS",
+        "text": "请先在波形上放置至少两个光标。"
     },
     {
-        "id": "IDS_DLG_HISTOGRAM",
-        "text": "直方图 / 抖动"
+        "id": "IDS_DLG_CURSOR_BAND_SHADE",
+        "text": "高亮光标之间的区域"
     },
     {
-        "id": "IDS_DLG_HIST_NO_CHANNEL",
-        "text": "未选择已启用的 DSO 通道。"
+        "id": "IDS_DLG_COPY_ANNOTATION",
+        "text": "复制注释文本"
     },
     {
-        "id": "IDS_DLG_HIST_NO_DATA",
-        "text": "没有采集到的数据。请先进行一次采集。"
-    },
-    {
-        "id": "IDS_DLG_HIST_NO_JITTER",
-        "text": "边沿数量不足，无法进行抖动分析。"
-    },
-    {
-        "id": "IDS_DLG_HIST_PERIOD",
-        "text": "周期分布（抖动）"
-    },
-    {
-        "id": "IDS_DLG_HIST_VALUE",
-        "text": "数值分布"
-    },
-    {
-        "id": "IDS_DLG_INTEGRATE",
-        "text": "积分"
-    },
-    {
-        "id": "IDS_DLG_LOWPASS",
-        "text": "低通"
-    },
-    {
-        "id": "IDS_DLG_REF_CLEAR",
-        "text": "全部清除"
-    },
-    {
-        "id": "IDS_DLG_REF_OPTIONS",
-        "text": "参考波形"
-    },
-    {
-        "id": "IDS_DLG_REF_SAVE",
-        "text": "保存参考"
-    },
-    {
-        "id": "IDS_DLG_REF_STORED",
-        "text": "已保存的参考"
-    },
-    {
-        "id": "IDS_DLG_SQRT",
-        "text": "平方根"
-    },
-    {
-        "id": "IDS_DLG_SQUARE",
-        "text": "平方"
-    },
-    {
-        "id": "IDS_DLG_UNIT",
-        "text": "单位"
+        "id": "IDS_DLG_COPY_ANNOTATION_WITH_ROW",
+        "text": "连同行名称一起复制"
     },
     {
         "id": "IDS_DLG_TIME_ORIGIN",

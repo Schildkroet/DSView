@@ -98,7 +98,7 @@
     {
         "id": "IDS_TOOLBAR_DISPLAY_LISSAJOUS",
         "text": "李萨如图(&A)"
-    },  
+    },
     {
         "id": "IDS_TOOLBAR_DISPLAY_THEMES_DARK",
         "text": "暗黑(&D)"
@@ -200,23 +200,35 @@
         "text": "分屏"
     },
     {
-        "id": "IDS_TOOLBAR_GO_TRIG",
-        "text": "触发点"
-    },
-    {
-        "id": "IDS_TOOLBAR_GO_TRIG_TIP",
-        "text": "以触发位置为中心显示，保持缩放"
-    },
-    {
-        "id": "IDS_TOOLBAR_FUNCTION_CHMEASURE",
-        "text": "通道间测量"
+        "id": "IDS_TOOLBAR_STACKING",
+        "text": "堆叠"
     },
     {
         "id": "IDS_TOOLBAR_FUNCTION_HISTOGRAM",
         "text": "直方图"
     },
     {
+        "id": "IDS_TOOLBAR_FUNCTION_CHMEASURE",
+        "text": "通道间测量"
+    },
+    {
         "id": "IDS_TOOLBAR_FUNCTION_REFERENCE",
         "text": "参考"
+    },
+    {
+        "id": "IDS_TOOLBAR_GO_BEGIN",
+        "text": "开头"
+    },
+    {
+        "id": "IDS_TOOLBAR_GO_BEGIN_TIP",
+        "text": "跳到采集开头，保持缩放。"
+    },
+    {
+        "id": "IDS_TOOLBAR_GO_TRIG",
+        "text": "触发点"
+    },
+    {
+        "id": "IDS_TOOLBAR_GO_TRIG_TIP",
+        "text": "以触发位置为中心显示，保持缩放"
     }
 ]

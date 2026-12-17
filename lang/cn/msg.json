@@ -10,10 +10,11 @@
     {
         "id": "IDS_MSG_CANCEL",
         "text": "取消"
-    },{
+    },
+    {
         "id": "IDS_MSG_ATTENTION",
         "text": "注意"
-    },   
+    },
     {
         "id": "IDS_MSG_ERROR",
         "text": "错误"
@@ -21,11 +22,11 @@
     {
         "id": "IDS_MSG_INFORMATION",
         "text": "消息"
-    }, 
+    },
     {
         "id": "IDS_MSG_CONTINUE",
         "text": "继续"
-    }, 
+    },
     {
         "id": "IDS_MSG_AUTO_CALIB_START",
         "text": "自动校准程序将启动。不要连接任何探头。\n这可能需要一段时间！"
@@ -93,7 +94,7 @@
     {
         "id": "IDS_MSG_DECODER_CONFIRM_DEL",
         "text": "是否确定要移除这个解码器?"
-    },   
+    },
     {
         "id": "IDS_MSG_CLOSE_DEVICE",
         "text": "是否确定要移除这个设备?"
@@ -304,14 +305,6 @@
     },
     {
         "id": "IDS_MSG_EXPORT_DATA",
-        "text": "导出数据"
-    },
-    {
-        "id": "IDS_MSG_STORESESS_EXPORTPROC_ERROR2",
-        "text": "缓冲区内存分配失败。"
-    },
-    {
-        "id": "IDS_MSG_EXPORT_DATA",
         "text": "导出文件"
     },
     {
@@ -396,18 +389,74 @@
     },
     {
         "id": "IDS_MSG_DRIVER_HINT_LINUX",
-        "text": "DreamSourceLab 硬件需要一条授予 USB 访问权限的 udev 规则，但在此系统上未找到。请使用以下内容创建 /etc/udev/rules.d/60-dreamsourcelab.rules，然后运行 'sudo udevadm control --reload-rules'：\n\nSUBSYSTEM==\"usb\", ATTRS{idVendor}==\"2a0e\", TAG+=\"uaccess\""
+        "text": "DreamSourceLab 硬件需要一条授予 USB 访问权限的 udev 规则，但本系统中未找到该规则。请创建 /etc/udev/rules.d/60-dreamsourcelab.rules，写入下面这一行，然后运行 'sudo udevadm control --reload-rules'：\n\nSUBSYSTEM==\"usb\", ATTRS{idVendor}==\"2a0e\", MODE=\"0666\""
     },
     {
         "id": "IDS_MSG_DRIVER_HINT_LINUX_BUNDLED",
-        "text": "DreamSourceLab 硬件需要一条授予 USB 访问权限的 udev 规则，但在此系统上未找到（运行 AppImage 时这是正常的）。要安装它，请运行：\n\nsudo cp \"%1\" /etc/udev/rules.d/60-dreamsourcelab.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=usb"
+        "text": "DreamSourceLab 硬件需要一条授予 USB 访问权限的 udev 规则，但本系统中未找到该规则（运行 AppImage 时属于正常情况）。要安装该规则，请运行：\n\nsudo cp \"%1\" /etc/udev/rules.d/ && sudo udevadm control --reload-rules"
     },
     {
         "id": "IDS_MSG_DRIVER_HINT_TITLE",
-        "text": "硬件驱动说明"
+        "text": "硬件驱动提示"
     },
     {
         "id": "IDS_MSG_DRIVER_HINT_WIN",
-        "text": "DreamSourceLab 硬件需要 WinUSB 驱动才能被 Windows 识别。如果您的设备没有出现在设备列表中，请为其安装 WinUSB 驱动（例如使用免费的“Zadig”工具），然后重新连接设备。"
+        "text": "DreamSourceLab 硬件需要安装 WinUSB 驱动才能被 Windows 识别。如果设备列表中没有您的设备，请为其安装 WinUSB 驱动（例如使用免费工具 Zadig），然后重新连接设备。"
+    },
+    {
+        "id": "IDS_MSG_STACKING_MASTER_NO_CHANNEL",
+        "text": "请在主分析仪（A1）上至少启用一个通道。"
+    },
+    {
+        "id": "IDS_MSG_STACKING_MASTER_INCOMPLETE",
+        "text": "堆叠主分析仪提供了 %1/%2 个请求样本。"
+    },
+    {
+        "id": "IDS_MSG_STACKING_SECONDARY_INCOMPLETE",
+        "text": "堆叠分析仪 %1 覆盖不完整：偏移=%2 样本，来源=%3 样本，需要=[%4,%5]。"
+    },
+    {
+        "id": "IDS_MSG_STACKING_SYNC_TRIGGER_MISSING",
+        "text": "主分析仪和 %1 未同时报告堆叠同步触发; %1 仅使用手动对齐。"
+    },
+    {
+        "id": "IDS_MSG_STACKING_REMAP_REQUIRED_LOAD",
+        "text": "未找到此堆叠会话中保存的分析仪。请打开堆叠设置并重新映射主设备和次设备，以使用保存的设置。"
+    },
+    {
+        "id": "IDS_MSG_STACKING_REMAP_REQUIRED_START",
+        "text": "堆叠模式需要为每个堆叠分析仪连接一台 DSLogic U3Pro32。请打开堆叠设置并选择主设备和次设备。"
+    },
+    {
+        "id": "IDS_MSG_STACKING_DRIFT_APPLIED",
+        "text": "已应用堆叠漂移校正：%1 漂移 %2 ppm, 使用 %3 个参考边沿。"
+    },
+    {
+        "id": "IDS_MSG_STACKING_DRIFT_FAILED",
+        "text": "已跳过 %1 的堆叠漂移校正：所选通道上没有足够的匹配参考边沿。"
+    },
+    {
+        "id": "IDS_MSG_STACKING_DRIFT_REJECTED",
+        "text": "已跳过 %1 的堆叠漂移校正：估算漂移 %2 ppm 超出预期范围。"
+    },
+    {
+        "id": "IDS_MSG_STACKING_DRIFT_INCONSISTENT",
+        "text": "已跳过 %1 的堆叠漂移校正：参考边沿时序不一致（典型偏差 %2 样本）。"
+    },
+    {
+        "id": "IDS_MSG_STACKING_ALIGNMENT_APPLIED",
+        "text": "已应用堆叠参考对齐：%1 校正了 %2 样本（%3 ns），使用 %4 个参考边沿。"
+    },
+    {
+        "id": "IDS_MSG_STACKING_ALIGNMENT_FAILED",
+        "text": "已跳过 %1 的堆叠参考对齐：所选通道上没有足够的匹配参考边沿。"
+    },
+    {
+        "id": "IDS_MSG_STACKING_ALIGNMENT_REJECTED",
+        "text": "已跳过 %1 的堆叠参考对齐：参考边沿时序不一致（典型偏差 %2 样本）。"
+    },
+    {
+        "id": "IDS_MSG_IDENTIFY_FAILED",
+        "text": "无法控制设备的指示灯。它可能未连接，或正被其他程序使用。"
     }
 ]
