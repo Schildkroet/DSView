@@ -31,6 +31,7 @@
 #include "../sigsession.h"
 #include "../dsvdef.h"
 #include "../config/appconfig.h"
+#include "../ui/contrast.h"
 #include "../appcontrol.h"
 
 
@@ -207,7 +208,9 @@ QColor Trace::get_default_colour()
         _type == SR_CHANNEL_ANALOG || _type == SR_CHANNEL_MATH || _index_list.empty())
         return QColor();
 
-    return PROBE_COLORS[*_index_list.begin() % countof(PROBE_COLORS)];
+    // The probe wire's colour, in a shade that stands out on the canvas.
+    return ui::legible_on(PROBE_COLORS[*_index_list.begin() % countof(PROBE_COLORS)],
+                          AppConfig::Instance().GetCanvasColor());
 }
 
 void Trace::paint_back(QPainter &p, int left, int right, QColor fore, QColor back)
@@ -262,7 +265,7 @@ void Trace::paint_label(QPainter &p, int right, const QPoint pt, QColor fore)
     
     if (_type == SR_CHANNEL_DSO ||
         _type == SR_CHANNEL_MATH) {
-        p.setPen(enabled() ?  Qt::white: foreBack);
+        p.setPen(enabled() ? ui::text_colour_on(_colour) : foreBack);
         p.drawText(color_rect, Qt::AlignCenter | Qt::AlignVCenter, _name);
     }
 
@@ -286,19 +289,21 @@ void Trace::paint_label(QPainter &p, int right, const QPoint pt, QColor fore)
         };
 
         p.setPen(Qt::transparent);
+        // The index tab shows the probe wire's own colour.
+        QColor tab_fill;
         if (_type == SR_CHANNEL_DSO ||
             _type == SR_CHANNEL_FFT ||
             _type == SR_CHANNEL_ANALOG ||
             _type == SR_CHANNEL_MATH) {
-            p.setBrush(_colour);
-            p.drawPolygon(points, countof(points));
+            tab_fill = _colour;
         } else {
-            QColor color = PROBE_COLORS[*_index_list.begin() % countof(PROBE_COLORS)];
-            p.setBrush(color);
-            p.drawPolygon(points, countof(points));
+            tab_fill = PROBE_COLORS[*_index_list.begin() % countof(PROBE_COLORS)];
         }
+        p.setBrush(tab_fill);
+        p.drawPolygon(points, countof(points));
+        const QColor tab_text = ui::text_colour_on(tab_fill);
 
-        p.setPen(Qt::white);
+        p.setPen(tab_text);
         const QPointF arrow_points[] = {
             QPoint(label_rect.right(), label_rect.center().y()),
             QPoint(label_rect.right(), label_rect.center().y()-1),
@@ -326,7 +331,7 @@ void Trace::paint_label(QPainter &p, int right, const QPoint pt, QColor fore)
             p.drawPoints(arrow_points, countof(arrow_points));
 
         // Paint the text
-        p.setPen(Qt::white);
+        p.setPen(tab_text);
         if (_type == SR_CHANNEL_GROUP)
             p.drawText(label_rect, Qt::AlignCenter | Qt::AlignVCenter, "G");
         else if (_type == SR_CHANNEL_DECODER)

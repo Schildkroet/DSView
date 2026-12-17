@@ -206,6 +206,8 @@ public:
   bool IsDarkStyle();
 
   QColor GetStyleColor();
+  // The waveform canvas: the theme's surface.
+  QColor GetCanvasColor();
 
 public:
   AppOptions    appOptions;

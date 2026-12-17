@@ -544,6 +544,11 @@ bool AppConfig::IsDarkStyle()
     return false;
 }
 
+QColor AppConfig::GetCanvasColor()
+{
+    return GetStyleColor();
+}
+
 QColor AppConfig::GetStyleColor()
 {
     if (frameOptions.style == THEME_STYLE_FRAPPE){
@@ -553,7 +558,7 @@ QColor AppConfig::GetStyleColor()
         return QColor(0xef, 0xf1, 0xf5); // Catppuccin Latte "Base"
     }
     else if (IsDarkStyle()){
-        return QColor(38, 38, 38);
+        return QColor(0x1f, 0x1f, 0x1f); // dark.qss surface
     }
     else{
         return QColor(248, 248, 248);

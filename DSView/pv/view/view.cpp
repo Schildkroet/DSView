@@ -52,6 +52,7 @@
 #include "../dsvdef.h"
 #include "../log.h"
 #include "../config/appconfig.h"
+#include "../ui/contrast.h"
 #include "../appcontrol.h"
 
 
@@ -88,6 +89,11 @@ const QColor View::Purple = QColor(109, 50, 156, 255);
 const QColor View::TransparentLightBlue = QColor(17, 133, 209, 200);
 const QColor View::TransparentLightRed = QColor(213, 15, 37, 200);
 const QColor View::TransparentLightYellow = QColor(255, 233, 115, 200);
+
+QColor View::TriggerColour()
+{
+    return ui::legible_on(Red, AppConfig::Instance().GetCanvasColor());
+}
 
 
 View::View(SigSession *session, pv::toolbars::SamplingBar *sampling_bar, QWidget *parent) :
