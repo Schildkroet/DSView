@@ -1778,5 +1778,13 @@
     {
         "id": "IDS_DLG_TRIG_SUMMARY",
         "text": "触发条件：%1。"
+    },
+    {
+        "id": "IDS_DLG_DSO_AUTO_CHANNEL",
+        "text": "自动触发的通道"
+    },
+    {
+        "id": "IDS_DLG_DSO_HOLDOFF_UNIT",
+        "text": "触发释抑时间的单位"
     }
 ]

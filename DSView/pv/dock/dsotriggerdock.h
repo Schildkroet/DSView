@@ -56,6 +56,7 @@ private:
     void paintEvent(QPaintEvent *e);
     void retranslateUi();
     void reStyle();
+    void update_min_width();
     bool check_trig_channel();
 
     //IUiWindow

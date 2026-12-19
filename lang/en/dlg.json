@@ -1706,5 +1706,13 @@
     {
         "id": "IDS_DLG_TRIG_SUMMARY",
         "text": "Triggers on %1."
+    },
+    {
+        "id": "IDS_DLG_DSO_AUTO_CHANNEL",
+        "text": "Channel of the auto trigger"
+    },
+    {
+        "id": "IDS_DLG_DSO_HOLDOFF_UNIT",
+        "text": "Unit of the hold off time"
     }
 ]
