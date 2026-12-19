@@ -512,6 +512,10 @@
         "text": "Counter"
     },
     {
+        "id": "IDS_DLG_COUNTER_LABEL",
+        "text": "Counter: "
+    },
+    {
         "id": "IDS_DLG_CONTIGUOUS",
         "text": "Contiguous"
     },
