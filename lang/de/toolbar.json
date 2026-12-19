@@ -164,18 +164,6 @@
         "text": "&Sprache"
     },
     {
-        "id": "IDS_TOOLBAR_HELP_LANG_EN",
-        "text": "&Englisch"
-    },
-    {
-        "id": "IDS_TOOLBAR_HELP_LANG_CN",
-        "text": "Chinesisch(&C)"
-    },
-    {
-        "id": "IDS_TOOLBAR_HELP_LANG_DE",
-        "text": "&Deutsch"
-    },
-    {
         "id": "IDS_TOOLBAR_HELP_ABOUT",
         "text": "&Über..."
     },
