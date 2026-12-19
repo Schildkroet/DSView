@@ -678,7 +678,6 @@ QTreeView:hover
 }
 
 /* Keyboard focus: a 2px accent border, distinct from the 1px hover edge. */
-QComboBox:focus,
 QAbstractSpinBox:focus,
 QLineEdit:focus,
 QTextEdit:focus,
@@ -686,6 +685,15 @@ QPlainTextEdit:focus
 {
     border: 2px solid #1185D1;
     padding: 1px;
+}
+
+/* The combo box keeps its vertical padding: its popup list is sized from it,
+   and a smaller one cut the list off. */
+QComboBox:focus
+{
+    border: 2px solid #1185D1;
+    padding-left: 1px;
+    padding-right: 1px;
 }
 
 QSpinBox:focus,
