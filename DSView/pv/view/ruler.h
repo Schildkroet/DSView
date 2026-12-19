@@ -68,6 +68,8 @@ public:
     // from the trigger. Without, a position from the capture start.
     static QString format_time(double t, int prefix,
         unsigned precision = pricision, bool sign = true);
+    // The unit of format_time()'s prefix index, such as "us" for 3.
+    static QString time_unit(int prefix) { return SIPrefixes[prefix] + "s"; }
     static QString format_freq(double period, unsigned int precision = pricision);
     QString format_time(double t);
     static QString format_real_time(int64_t delta_index, uint64_t sample_rate,
