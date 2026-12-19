@@ -80,10 +80,12 @@ QPushButton#flat:hover
 
 QCheckBox
 {
-    spacing: 5px;
+    spacing: 0px;
     outline: none;
     color: #c6d0f5;
-    margin-bottom: 2px;
+    margin-bottom: 0;
+    /* Reserves the 1px focus border; the margin it replaces keeps the
+       widget the size it had, which fixed-size dialogs rely on. */
     border: 1px solid transparent;
 }
 
@@ -165,7 +167,9 @@ QRadioButton
     spacing: 5px;
     outline: none;
     color: #c6d0f5;
-    margin-bottom: 2px;
+    margin-bottom: 0;
+    /* Reserves the 1px focus border; the margin it replaces keeps the
+       widget the size it had, which fixed-size dialogs rely on. */
     border: 1px solid transparent;
 }
 
