@@ -1694,5 +1694,89 @@
     {
         "id": "IDS_DLG_TIME_ORIGIN_START",
         "text": "采集开始"
+    },
+    {
+        "id": "IDS_DLG_ACC_BUS_PATTERN",
+        "text": "总线值所设置的模式"
+    },
+    {
+        "id": "IDS_DLG_ACC_CHANNELS",
+        "text": "%1，通道 %2 至 %3"
+    },
+    {
+        "id": "IDS_DLG_ACC_LOGIC",
+        "text": "各模式的组合方式"
+    },
+    {
+        "id": "IDS_DLG_ACC_MATCH",
+        "text": "%1，比较"
+    },
+    {
+        "id": "IDS_DLG_ACC_SERIAL_HEX",
+        "text": "十六进制数据值"
+    },
+    {
+        "id": "IDS_DLG_ACC_STAGE",
+        "text": "阶段 %1：%2"
+    },
+    {
+        "id": "IDS_DLG_ACC_STAGE_TAB",
+        "text": "阶段 %1"
+    },
+    {
+        "id": "IDS_DLG_CONTIGUOUS_HELP",
+        "text": "匹配必须出现在连续的采样点上，例如持续该数量采样点的电平。"
+    },
+    {
+        "id": "IDS_DLG_COUNTER_HELP",
+        "text": "进入下一阶段或触发之前，该阶段需要的匹配次数。"
+    },
+    {
+        "id": "IDS_DLG_HEADER_KEYS",
+        "text": "上、下键选择通道。用 R（上升沿）、F（下降沿）、1（高电平）、0（低电平）或 C（上升或下降沿）设置其触发；X 清除。"
+    },
+    {
+        "id": "IDS_DLG_HEADER_NAME",
+        "text": "通道"
+    },
+    {
+        "id": "IDS_DLG_LOGIC_HELP",
+        "text": "两个模式的组合方式：必须都匹配（And）或任一匹配（Or）。"
+    },
+    {
+        "id": "IDS_DLG_MATCH_HELP",
+        "text": "==：通道显示该模式时匹配。!=：通道不显示该模式时匹配。"
+    },
+    {
+        "id": "IDS_DLG_TRIGGER_MODES_NEED_DSLOGIC",
+        "text": "高级触发和串行触发需要 DSLogic。"
+    },
+    {
+        "id": "IDS_DLG_TRIGGER_MODES_NO_STREAM",
+        "text": "Stream 模式只有简单触发。"
+    },
+    {
+        "id": "IDS_DLG_TRIG_CLEAR_ALL",
+        "text": "全部清除"
+    },
+    {
+        "id": "IDS_DLG_TRIG_CLEAR_ALL_HELP",
+        "text": "清除所有通道的触发条件。"
+    },
+    {
+        "id": "IDS_DLG_TRIG_ITEM",
+        "text": "%1：%2"
+    },
+    {
+        "id": "IDS_DLG_TRIG_MORE",
+        "text": "%1 及另外 %2 个"
+    },
+    {
+        "id": "IDS_DLG_TRIG_NONE",
+        "text": "无触发：采集立即开始。"
+    },
+    {
+        "id": "IDS_DLG_TRIG_SUMMARY",
+        "text": "触发条件：%1。"
     }
 ]

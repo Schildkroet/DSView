@@ -461,19 +461,19 @@
     },
     {
         "id": "IDS_DLG_TOTAL_TRIGGER_STAGES",
-        "text": "Gesamte Triggerstufen: "
+        "text": "Anzahl Triggerstufen: "
     },
     {
         "id": "IDS_DLG_START_FLAG",
-        "text": "Startflag: "
+        "text": "Startbedingung: "
     },
     {
         "id": "IDS_DLG_STOP_FLAG",
-        "text": "Stoppflag: "
+        "text": "Stoppbedingung: "
     },
     {
         "id": "IDS_DLG_CLOCK_FLAG",
-        "text": "Taktflag: "
+        "text": "Taktflanke: "
     },
     {
         "id": "IDS_DLG_DATA_CHANNEL",
@@ -493,7 +493,7 @@
     },
     {
         "id": "IDS_DLG_SERIAL_NOTE_LABEL",
-        "text": "X: Beliebig\n0: Niedriger Pegel\n1: Hoher Pegel\nR: Steigende Flanke\nF: Fallende Flanke\nC: Steigende/Fallende Flanke"
+        "text": "X: beliebig\n0: Low-Pegel\n1: High-Pegel\nR: steigende Flanke\nF: fallende Flanke\nC: steigende oder fallende Flanke"
     },
     {
         "id": "IDS_DLG_DATA_BITS",
@@ -509,7 +509,7 @@
     },
     {
         "id": "IDS_DLG_CONTIGUOUS",
-        "text": "Zusammenhängend"
+        "text": "Aufeinanderfolgend"
     },
     {
         "id": "IDS_DLG_STAGE",
@@ -553,7 +553,7 @@
     },
     {
         "id": "IDS_DLG_SET_CHANNEL_COLOUR",
-        "text": "Kanalfarbe festlegen"
+        "text": "Kanalfarbe ändern"
     },
     {
         "id": "IDS_DLG_LISSAJOUS_FIGURE",
@@ -717,7 +717,7 @@
     },
     {
         "id": "IDS_DLG_SERIAL_INPUT_AS_HEX",
-        "text": "Eingabe im Hex-Format"
+        "text": "Eingabe als Hexwert"
     },
     {
         "id": "IDS_DLG_USE_ABORT_DATA_REPEAT",
@@ -1506,5 +1506,201 @@
     {
         "id": "IDS_DLG_TIME_ORIGIN_START",
         "text": "Erfassungsbeginn"
+    },
+    {
+        "id": "IDS_DLG_ACC_BUS_PATTERN",
+        "text": "Muster, das der Buswert setzt"
+    },
+    {
+        "id": "IDS_DLG_ACC_CHANNELS",
+        "text": "%1, Kanäle %2 bis %3"
+    },
+    {
+        "id": "IDS_DLG_ACC_LOGIC",
+        "text": "Verknüpfung der Muster"
+    },
+    {
+        "id": "IDS_DLG_ACC_MATCH",
+        "text": "%1, Vergleich"
+    },
+    {
+        "id": "IDS_DLG_ACC_SERIAL_HEX",
+        "text": "Datenwert als Hexwert"
+    },
+    {
+        "id": "IDS_DLG_ACC_STAGE",
+        "text": "Stufe %1: %2"
+    },
+    {
+        "id": "IDS_DLG_ACC_STAGE_TAB",
+        "text": "Stufe %1"
+    },
+    {
+        "id": "IDS_DLG_BUS_ACQUIRING",
+        "text": "Während einer Erfassung können Bus-Trigger nicht bearbeitet werden."
+    },
+    {
+        "id": "IDS_DLG_BUS_APPLY",
+        "text": "Übernehmen"
+    },
+    {
+        "id": "IDS_DLG_BUS_CHANGED",
+        "text": "Die Buszuordnung hat sich geändert. Prüfen Sie die Decoder-Kanäle und versuchen Sie es erneut."
+    },
+    {
+        "id": "IDS_DLG_BUS_CLEAR",
+        "text": "Löschen"
+    },
+    {
+        "id": "IDS_DLG_BUS_CLEAR_HELP",
+        "text": "Setzt die Datenkanäle dieses Busses im ausgewählten Triggermuster auf „beliebig“ (X)."
+    },
+    {
+        "id": "IDS_DLG_BUS_CONFIGURE",
+        "text": "Konfigurieren Sie einen Parallel-Decoder, um einen Bus-Triggerwert einzugeben."
+    },
+    {
+        "id": "IDS_DLG_BUS_CONFLICT",
+        "text": "Zwei Busbits erfordern unterschiedliche Pegel auf demselben Kanal."
+    },
+    {
+        "id": "IDS_DLG_BUS_CUSTOM",
+        "text": "Benutzerdefiniert"
+    },
+    {
+        "id": "IDS_DLG_BUS_CUSTOM_HELP",
+        "text": "Die aktuellen Bits enthalten Flanken oder beliebige Werte (X). Ein Hexwert ersetzt sie durch feste Pegel."
+    },
+    {
+        "id": "IDS_DLG_BUS_DONT_CARE",
+        "text": "Beliebig"
+    },
+    {
+        "id": "IDS_DLG_BUS_EDGES",
+        "text": "Ersetzt %1 Flankenbedingung(en) auf Datenkanälen durch Pegel."
+    },
+    {
+        "id": "IDS_DLG_BUS_EMPTY",
+        "text": "Weisen Sie im Parallel-Decoder mindestens einen Datenkanal zu."
+    },
+    {
+        "id": "IDS_DLG_BUS_INVALID",
+        "text": "Geben Sie einen Hexadezimalwert ein, zum Beispiel 0xA5."
+    },
+    {
+        "id": "IDS_DLG_BUS_NAME",
+        "text": "%1 (%2 Bit)"
+    },
+    {
+        "id": "IDS_DLG_BUS_NO_TRIGGER",
+        "text": "Alle Kanäle dieses Busses liegen auf Zweitgeräten, die nicht triggern können."
+    },
+    {
+        "id": "IDS_DLG_BUS_PARTIAL",
+        "text": "Nur das Hauptgerät kann triggern. Der Trigger ignoriert daher %1 und löst unabhängig von den dortigen Pegeln aus. Der Hexwert zeigt ignorierte Bits als 0."
+    },
+    {
+        "id": "IDS_DLG_BUS_PATTERN0",
+        "text": "Muster 0"
+    },
+    {
+        "id": "IDS_DLG_BUS_PATTERN1",
+        "text": "Muster 1"
+    },
+    {
+        "id": "IDS_DLG_BUS_RANGE",
+        "text": "Der Wert ist für diesen Bus zu groß."
+    },
+    {
+        "id": "IDS_DLG_BUS_SELECT_STAGE",
+        "text": "Wählen Sie eine aktive Triggerstufe aus."
+    },
+    {
+        "id": "IDS_DLG_BUS_SIMPLE",
+        "text": "Setzt den einfachen Trigger der Buskanäle:"
+    },
+    {
+        "id": "IDS_DLG_BUS_STAGE",
+        "text": "Stufe %1 · %2 · %3"
+    },
+    {
+        "id": "IDS_DLG_BUS_TARGET",
+        "text": "Buswerte gelten für einfache Trigger und aktive Stufenmuster."
+    },
+    {
+        "id": "IDS_DLG_BUS_TITLE",
+        "text": "Parallelbus"
+    },
+    {
+        "id": "IDS_DLG_BUS_UNAVAILABLE",
+        "text": "Ein zugewiesener Kanal ist deaktiviert oder im aktuellen Gerätemodus nicht verfügbar."
+    },
+    {
+        "id": "IDS_DLG_BUS_UNMAPPED",
+        "text": "Nicht zugewiesene Busbits müssen den Wert 0 haben (wie im Decoder)."
+    },
+    {
+        "id": "IDS_DLG_BUS_VALUE",
+        "text": "Buswert (hex)"
+    },
+    {
+        "id": "IDS_DLG_BUS_VALUE_HELP",
+        "text": "Hexwert (Präfix 0x optional). „Übernehmen“ ersetzt nur die Trigger der Datenkanäle."
+    },
+    {
+        "id": "IDS_DLG_CONTIGUOUS_HELP",
+        "text": "Die Treffer müssen auf aufeinanderfolgenden Samples liegen, zum Beispiel ein Pegel, der so viele Samples anhält."
+    },
+    {
+        "id": "IDS_DLG_COUNTER_HELP",
+        "text": "Wie viele Treffer die Stufe braucht, bevor die nächste Stufe oder der Trigger folgt."
+    },
+    {
+        "id": "IDS_DLG_HEADER_KEYS",
+        "text": "Pfeil hoch und Pfeil runter wählen einen Kanal. Seinen Trigger setzen R (steigende Flanke), F (fallende Flanke), 1 (High-Pegel), 0 (Low-Pegel) und C (steigende oder fallende Flanke); X löscht ihn."
+    },
+    {
+        "id": "IDS_DLG_HEADER_NAME",
+        "text": "Kanäle"
+    },
+    {
+        "id": "IDS_DLG_LOGIC_HELP",
+        "text": "Wie die beiden Muster verknüpft werden: Beide müssen zutreffen (Und) oder eines davon (Oder)."
+    },
+    {
+        "id": "IDS_DLG_MATCH_HELP",
+        "text": "==: Das Muster trifft zu, wenn die Kanäle es zeigen. !=: wenn nicht."
+    },
+    {
+        "id": "IDS_DLG_TRIGGER_MODES_NEED_DSLOGIC",
+        "text": "Der erweiterte und der serielle Trigger brauchen einen DSLogic."
+    },
+    {
+        "id": "IDS_DLG_TRIGGER_MODES_NO_STREAM",
+        "text": "Im Stream-Modus gibt es nur den einfachen Trigger."
+    },
+    {
+        "id": "IDS_DLG_TRIG_CLEAR_ALL",
+        "text": "Alle löschen"
+    },
+    {
+        "id": "IDS_DLG_TRIG_CLEAR_ALL_HELP",
+        "text": "Entfernt die Triggerbedingungen aller Kanäle."
+    },
+    {
+        "id": "IDS_DLG_TRIG_ITEM",
+        "text": "%1: %2"
+    },
+    {
+        "id": "IDS_DLG_TRIG_MORE",
+        "text": "%1 und %2 weitere"
+    },
+    {
+        "id": "IDS_DLG_TRIG_NONE",
+        "text": "Kein Trigger: Die Erfassung beginnt sofort."
+    },
+    {
+        "id": "IDS_DLG_TRIG_SUMMARY",
+        "text": "Trigger auf %1."
     }
 ]

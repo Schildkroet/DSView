@@ -37,6 +37,8 @@ This fork tracks upstream DSView and adds the following.
 - **Time bar** — a thin bar above the ruler that stands for the whole capture, to browse and zoom through it.
 - **Count time from the capture start** — an option to show the ruler, cursors, time bar and search results from the first sample instead of from the trigger, matching the timestamps in an exported VCD file, whose header comment names the trigger with its sample number and timestamp.
 - **Jump to the search and trigger cursors** from the Measurement tab and the ruler's right-click cursor list.
+- **Trigger types and keys** — the trigger dock offers Simple, Advanced and Serial as three choices, so the trigger type no longer depends on which tab is showing; types the device can't use are disabled, with the reason below. It shows only the chosen type's controls, and for the simple trigger lists the channels it fires on, with **Clear all**. With the channel headers focused (Tab), Up and Down choose a channel, and R, F, 1, 0 and C set its trigger (rising edge, falling edge, high, low, either edge); X clears it.
+- **Parallel bus trigger** — enter a hexadecimal value to trigger on a parallel bus instead of setting each bit. A parallel bus decoder must exist for the bus.
 - **Cursor bands** — a shaded band and a time/frequency label between each cursor pair, and compact labels when cursors are close together.
 - **Measurement box** — hover, edge-count and edge-to-edge measurements in one clear box that stays inside the view.
 - **Decoded values** — copy their text with a right-click, see the full text on hover, and row names stay readable on top of the data.
