@@ -226,6 +226,21 @@ QString Ruler::format_real_time(int64_t delta_index, uint64_t sample_rate, bool 
                        prefix/3*3 > zero ? prefix/3*3 - zero : 0, sign);
 }
 
+QString Ruler::format_real_time_fixed(int64_t delta_index, uint64_t sample_rate,
+                                      bool sign, unsigned decimals)
+{
+    const double ps = (double)delta_index * (1e12 / (double)sample_rate);
+    if (ps > (double)INT64_MAX || ps < (double)INT64_MIN)
+        return "INF";
+    if (ps == 0)
+        return "0";
+
+    // The unit whose number has one to three digits before the point.
+    int prefix = (int)floor(log10(fabs(ps))) / 3 + 1;
+    prefix = std::max(1, std::min(prefix, 5));      // ps ... s
+    return format_time(ps / 1e12, prefix, decimals, sign);
+}
+
 QString Ruler::format_real_freq(int64_t delta_index, uint64_t sample_rate)
 {
     const double delta_period = delta_index * 1.0 / sample_rate;

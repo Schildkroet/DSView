@@ -2552,7 +2552,7 @@ void Viewport::paintMeasure(QPainter &p, QColor fore, QColor back)
             if (have_hover_index) {
                 MRow r;
                 r.name = L_S(STR_PAGE_DLG, S_ID(IDS_DLG_TIME), "Time");
-                r.val = _view.get_ruler()->format_real_time(
+                r.val = _view.get_ruler()->format_real_time_fixed(
                     (int64_t)hover_sample_index - (int64_t)_view.time_origin(),
                     _view.session().cur_snap_samplerate(),
                     _view.time_from_trigger());
@@ -2577,36 +2577,21 @@ void Viewport::paintMeasure(QPainter &p, QColor fore, QColor back)
             int name_w = 0, val_w = p.boundingRect(0, 0, INT_MAX, INT_MAX,
                 Qt::AlignLeft | Qt::AlignVCenter, val_w_template).width();
 
-            // The time prints with as many decimals as its sample needs, from
-            // none to a dozen, so its width jumps while the mouse moves. Reserve
-            // the widest time the visible span can print at this sample rate:
-            // three digits, then every decimal of the largest unit in view.
+            // The time has three decimals, so its width follows the unit only.
+            // Reserve the widest one the visible span can show.
             const uint64_t time_rate = _view.session().cur_snap_samplerate();
             if (have_hover_index && time_rate > 0) {
                 const int64_t origin = (int64_t)_view.time_origin();
                 const double span = max(
                     fabs((double)((int64_t)_view.pixel2index(0) - origin)),
                     fabs((double)((int64_t)_view.pixel2index(_view.get_view_width()) - origin)));
-                const double period_ps = 1e12 / time_rate;
-                int64_t period = (int64_t)llround(period_ps);
-                int zeros = 0;      // a period of whole ps ends the decimals early
-                if (period > 0 && fabs(period_ps - period) < 1e-6) {
-                    while (period % 10 == 0) {
-                        period /= 10;
-                        zeros++;
-                    }
-                }
-                const double span_ps = span * period_ps;
+                const double span_ps = span * (1e12 / time_rate);
                 const int top = span_ps >= 1
                     ? std::min(5, (int)floor(log10(span_ps)) / 3 + 1) : 1;
                 for (int k = 1; k <= top; k++) {   // 1 = ps ... 5 = s
-                    const int decimals = std::max(0, 3 * (k - 1) - zeros);
-                    QString s = "-999";
-                    if (decimals > 0)
-                        s += "." + QString(decimals, QChar('9'));
-                    s += Ruler::time_unit(k);
                     val_w = max(val_w, p.boundingRect(0, 0, INT_MAX, INT_MAX,
-                        Qt::AlignLeft | Qt::AlignVCenter, s).width());
+                        Qt::AlignLeft | Qt::AlignVCenter,
+                        "-999.999" + Ruler::time_unit(k)).width());
                 }
             }
             for (auto &r : rows) {

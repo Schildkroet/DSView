@@ -72,6 +72,10 @@ public:
     static QString time_unit(int prefix) { return SIPrefixes[prefix] + "s"; }
     static QString format_freq(double period, unsigned int precision = pricision);
     QString format_time(double t);
+    // Like format_real_time(), with the unit that fits and a fixed number of
+    // decimals, so the text has a steady width: "-132.469us".
+    static QString format_real_time_fixed(int64_t delta_index, uint64_t sample_rate,
+                                          bool sign = true, unsigned decimals = 3);
     static QString format_real_time(int64_t delta_index, uint64_t sample_rate,
                                     bool sign = true);
     static QString format_real_freq(int64_t delta_index, uint64_t sample_rate);
