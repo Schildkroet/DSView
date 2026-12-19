@@ -724,6 +724,8 @@ QComboBox:on
 
 QComboBox
 {
+    /* A list below the box, not a menu that puts the current item over it. */
+    combobox-popup: 0;
     selection-background-color: #8caaee;
     background-color: #232634;
     border-style: solid;
