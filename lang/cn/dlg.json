@@ -1184,6 +1184,14 @@
         "text": "低电平颜色"
     },
     {
+        "id": "IDS_DLG_FILL_LOGIC_HIGH",
+        "text": "填充高电平区域"
+    },
+    {
+        "id": "IDS_DLG_FILL_COLOR",
+        "text": "填充颜色"
+    },
+    {
         "id": "IDS_DLG_RESET_COLORS",
         "text": "重置颜色"
     },

@@ -195,10 +195,14 @@ void LogicSignal::paint_mid_align(QPainter &p, int left, int right, QColor fore,
     std::vector<QLine> low_lines;
     std::vector<QLine> edge_lines;
     std::vector<QRectF> edge_blocks;
+    std::vector<QRect> high_areas;      // the fill under high levels
 
     auto add_level_line = [&](int x0, int x1, int ly) {
-        if (ly == high_offset)
+        if (ly == high_offset) {
             high_lines.push_back(QLine(x0, ly, x1, ly));
+            if (opt.fillLogicHigh && x1 > x0)
+                high_areas.push_back(QRect(x0, high_offset, x1 - x0, low_offset - high_offset));
+        }
         else
             low_lines.push_back(QLine(x0, ly, x1, ly));
     };
@@ -257,6 +261,15 @@ void LogicSignal::paint_mid_align(QPainter &p, int left, int right, QColor fore,
     QColor lineColour = _colour.isValid() ? _colour : (defaultColour.isValid() ? defaultColour : fore);
     const QColor highColour = opt.colorLogicHigh ? opt.logicHighColor : lineColour;
     const QColor lowColour = opt.colorLogicLow ? opt.logicLowColor : lineColour;
+
+    // The fill goes first, under the lines.
+    if (!high_areas.empty()) {
+        const QBrush brush = p.brush();
+        p.setPen(Qt::NoPen);
+        p.setBrush(opt.logicFillColor);
+        p.drawRects(high_areas.data(), high_areas.size());
+        p.setBrush(brush);
+    }
 
     if (!edge_blocks.empty()) {
         const QBrush brush = p.brush();

@@ -33,7 +33,7 @@ This fork tracks upstream DSView and adds the following.
 - **Catppuccin Latte and Frappé themes**, in addition to the existing light and dark ones.
 - **German translation.**
 - **Sample points** drawn on logic and oscilloscope traces when zoomed in far enough (can be turned off), and faster oscilloscope drawing at long time/div.
-- **Logic trace colours** — draw the high and low levels in their own colours.
+- **Logic trace colours** — draw the high and low levels in their own colours, and optionally shade the area under the high levels (the fill colour has an alpha channel).
 - **Time bar** — a thin bar above the ruler that stands for the whole capture, to browse and zoom through it.
 - **Count time from the capture start** — an option to show the ruler, cursors, time bar and search results from the first sample instead of from the trigger, matching the timestamps in an exported VCD file, whose header comment names the trigger with its sample number and timestamp.
 - **Jump to the search and trigger cursors** from the Measurement tab and the ruler's right-click cursor list.

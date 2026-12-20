@@ -71,6 +71,7 @@ public:
 // Default colours for logic trace levels.
 #define DEFAULT_LOGIC_HIGH_COLOR  QColor(0x00, 0xC0, 0x00)
 #define DEFAULT_LOGIC_LOW_COLOR   QColor(0x7E, 0x7E, 0x7E)
+#define DEFAULT_LOGIC_FILL_COLOR  QColor(0x80, 0x80, 0x80, 0x40)
 
 struct AppOptions
 {   
@@ -106,6 +107,8 @@ struct AppOptions
     bool  colorLogicLow;      // Draw LOW segments of logic traces in logicLowColor
     QColor logicHighColor;    // HIGH segment colour (colorLogicHigh)
     QColor logicLowColor;     // LOW segment colour (colorLogicLow)
+    bool  fillLogicHigh;      // Shade the area under HIGH levels in logicFillColor
+    QColor logicFillColor;    // Fill colour, with alpha (fillLogicHigh)
     bool  showSamplePoints;   // Mark each sample with a dot when zoomed in
     bool  cursorDeltaBand;    // Show the time between cursor pairs (1-2, 3-4, ...)
     bool  cursorBandShade;    // Shade the area between cursor pairs

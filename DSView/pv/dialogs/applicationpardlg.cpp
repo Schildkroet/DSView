@@ -163,15 +163,22 @@ private:
 void set_color_button(QPushButton *btn, const QColor &color)
 {
     QPixmap pix(32, 16);
-    pix.fill(color);
+    pix.fill(Qt::white);
     {
         QPainter p(&pix);
+        if (color.alpha() < 255) {
+            for (int y = 0; y < pix.height(); y += 4)
+                for (int x = 0; x < pix.width(); x += 4)
+                    if (((x + y) / 4) % 2)
+                        p.fillRect(x, y, 4, 4, QColor(0xC0, 0xC0, 0xC0));
+        }
+        p.fillRect(pix.rect(), color);
         p.setPen(QColor(0x80, 0x80, 0x80));
         p.drawRect(pix.rect().adjusted(0, 0, -1, -1));
     }
     btn->setIcon(QIcon(pix));
     btn->setIconSize(pix.size());
-    btn->setToolTip(color.name());
+    btn->setToolTip(color.alpha() < 255 ? color.name(QColor::HexArgb) : color.name());
     btn->setProperty("color", color);
 }
 
@@ -374,6 +381,10 @@ bool ApplicationParamDlg::ShowDlg(QWidget *parent)
 
     QPushButton *bt_highColor = new QPushButton();
     QPushButton *bt_lowColor = new QPushButton();
+    QCheckBox *ck_fillLogicHigh = new QCheckBox();
+    ck_fillLogicHigh->setChecked(app.appOptions.fillLogicHigh);
+    QPushButton *bt_fillColor = new QPushButton();
+    set_color_button(bt_fillColor, app.appOptions.logicFillColor);
     QPushButton *bt_resetColors = new QPushButton(L_S(STR_PAGE_DLG, S_ID(IDS_DLG_RESET_COLORS), "Reset colors"));
     set_color_button(bt_highColor, app.appOptions.logicHighColor);
     set_color_button(bt_lowColor, app.appOptions.logicLowColor);
@@ -545,6 +556,7 @@ bool ApplicationParamDlg::ShowDlg(QWidget *parent)
     colorGroup->setLayout(colorLay);
     const QString highTitle = L_S(STR_PAGE_DLG, S_ID(IDS_DLG_HIGH_LEVEL_COLOR), "High level color");
     const QString lowTitle = L_S(STR_PAGE_DLG, S_ID(IDS_DLG_LOW_LEVEL_COLOR), "Low level color");
+    const QString fillTitle = L_S(STR_PAGE_DLG, S_ID(IDS_DLG_FILL_COLOR), "Fill color");
     // One row per colour: its swatch, then the switch that turns it on, so
     // each level can keep the channel colour or take its own.
     colorLay->addWidget(new QLabel(highTitle), 0, 0, Qt::AlignLeft);
@@ -553,11 +565,17 @@ bool ApplicationParamDlg::ShowDlg(QWidget *parent)
     colorLay->addWidget(new QLabel(lowTitle), 1, 0, Qt::AlignLeft);
     colorLay->addWidget(bt_lowColor, 1, 1, Qt::AlignRight);
     colorLay->addWidget(ck_colorLogicLow, 1, 2, Qt::AlignRight);
-    colorLay->addWidget(bt_resetColors, 2, 1, 1, 2, Qt::AlignRight);
+    colorLay->addWidget(new QLabel(L_S(STR_PAGE_DLG, S_ID(IDS_DLG_FILL_LOGIC_HIGH), "Shade high levels")), 2, 0, Qt::AlignLeft);
+    colorLay->addWidget(bt_fillColor, 2, 1, Qt::AlignRight);
+    colorLay->addWidget(ck_fillLogicHigh, 2, 2, Qt::AlignRight);
+    colorLay->addWidget(bt_resetColors, 3, 1, 1, 2, Qt::AlignRight);
     lay->addWidget(colorGroup);
 
-    auto pick_color = [&dlg](QPushButton *btn, const QString &title) {
-        QColor c = QColorDialog::getColor(color_of_button(btn), &dlg, title);
+    auto pick_color = [&dlg](QPushButton *btn, const QString &title, bool alpha = false) {
+        QColorDialog::ColorDialogOptions options;
+        if (alpha)
+            options |= QColorDialog::ShowAlphaChannel;
+        QColor c = QColorDialog::getColor(color_of_button(btn), &dlg, title, options);
         if (c.isValid())
             set_color_button(btn, c);
         return c.isValid();
@@ -571,9 +589,14 @@ bool ApplicationParamDlg::ShowDlg(QWidget *parent)
         if (pick_color(bt_lowColor, lowTitle))
             ck_colorLogicLow->setChecked(true);
     });
+    QObject::connect(bt_fillColor, &QPushButton::clicked, [=]() {
+        if (pick_color(bt_fillColor, fillTitle, true))
+            ck_fillLogicHigh->setChecked(true);
+    });
     QObject::connect(bt_resetColors, &QPushButton::clicked, [=]() {
         set_color_button(bt_highColor, DEFAULT_LOGIC_HIGH_COLOR);
         set_color_button(bt_lowColor, DEFAULT_LOGIC_LOW_COLOR);
+        set_color_button(bt_fillColor, DEFAULT_LOGIC_FILL_COLOR);
     });
 
     //Scope group
@@ -749,6 +772,14 @@ bool ApplicationParamDlg::ShowDlg(QWidget *parent)
         }
         if (app.appOptions.logicLowColor != color_of_button(bt_lowColor)) {
             app.appOptions.logicLowColor = color_of_button(bt_lowColor);
+            bAppChanged = true;
+        }
+        if (app.appOptions.fillLogicHigh != ck_fillLogicHigh->isChecked()) {
+            app.appOptions.fillLogicHigh = ck_fillLogicHigh->isChecked();
+            bAppChanged = true;
+        }
+        if (app.appOptions.logicFillColor != color_of_button(bt_fillColor)) {
+            app.appOptions.logicFillColor = color_of_button(bt_fillColor);
             bAppChanged = true;
         }
         if (app.appOptions.showSamplePoints != ck_showSamplePoints->isChecked()) {

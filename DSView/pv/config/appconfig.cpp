@@ -155,6 +155,8 @@ static void _loadApp(AppOptions &o, QSettings &st)
     getFiled("colorLogicLow", st, o.colorLogicLow, false);
     getFiled("logicHighColor", st, o.logicHighColor, DEFAULT_LOGIC_HIGH_COLOR);
     getFiled("logicLowColor", st, o.logicLowColor, DEFAULT_LOGIC_LOW_COLOR);
+    getFiled("fillLogicHigh", st, o.fillLogicHigh, false);
+    getFiled("logicFillColor", st, o.logicFillColor, DEFAULT_LOGIC_FILL_COLOR);
     getFiled("showSamplePoints", st, o.showSamplePoints, true);
     getFiled("cursorDeltaBand", st, o.cursorDeltaBand, true);
     getFiled("cursorBandShade", st, o.cursorBandShade, true);
@@ -241,6 +243,8 @@ static void _saveApp(AppOptions &o, QSettings &st)
     setFiled("colorLogicLow", st, o.colorLogicLow);
     setFiled("logicHighColor", st, o.logicHighColor);
     setFiled("logicLowColor", st, o.logicLowColor);
+    setFiled("fillLogicHigh", st, o.fillLogicHigh);
+    setFiled("logicFillColor", st, o.logicFillColor);
     setFiled("showSamplePoints", st, o.showSamplePoints);
     setFiled("cursorDeltaBand", st, o.cursorDeltaBand);
     setFiled("cursorBandShade", st, o.cursorBandShade);

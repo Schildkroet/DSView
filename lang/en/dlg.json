@@ -888,6 +888,14 @@
         "text": "Low level color"
     },
     {
+        "id": "IDS_DLG_FILL_LOGIC_HIGH",
+        "text": "Shade high levels"
+    },
+    {
+        "id": "IDS_DLG_FILL_COLOR",
+        "text": "Fill color"
+    },
+    {
         "id": "IDS_DLG_RESET_COLORS",
         "text": "Reset colors"
     },
