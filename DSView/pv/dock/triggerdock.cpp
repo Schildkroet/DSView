@@ -513,13 +513,10 @@ void TriggerDock::update_stage_tabs_style()
     // The themes pad a tab pane on the right, so the stage editor's frame
     // ended short of the bus group's right above it, and shift it up 1px
     // under its tab bar, which without the bar put the frame's top edge out
-    // of view. The System theme draws a frame of its own around the pane.
-    QString style;
-    if (!AppConfig::Instance().IsSystemStyle()) {
-        style = QStringLiteral("QTabWidget::pane { padding-right: 0px; }");
-        if (_stage_tabWidget->count() < 2)
-            style += QStringLiteral(" QTabWidget::pane:top { top: 0px; }");
-    }
+    // of view.
+    QString style = QStringLiteral("QTabWidget::pane { padding-right: 0px; }");
+    if (_stage_tabWidget->count() < 2)
+        style += QStringLiteral(" QTabWidget::pane:top { top: 0px; }");
     if (_stage_tabWidget->styleSheet() != style)
         _stage_tabWidget->setStyleSheet(style);
 }
